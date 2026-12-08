@@ -149,7 +149,7 @@ export default function HomePage() {
       <AnimateOnScroll from="fade">
         <section
           id="contact"
-          className="relative py-[80px] md:py-[140px] px-[6vw] md:px-[10vw] text-center bg-black bg-[radial-gradient(circle_at_50%_50%,rgba(8,0,115,0.74)_0%,transparent_60%)] overflow-hidden before:content-[''] before:absolute before:w-[1px] before:h-[60px] before:bg-[var(--primary-color)] before:left-1/2 before:top-0 after:content-[''] after:absolute after:w-[1px] after:h-[60px] after:bg-[var(--primary-color)] after:left-1/2 after:bottom-0"
+          className="relative py-[80px] md:py-[140px] px-[6vw] md:px-[10vw] text-center bg-black bg-[radial-gradient(circle_at_50%_50%,rgba(8,0,115,0.74)_0%,transparent_60%)] overflow-hidden"
         >
           <h2 className="text-[clamp(2rem,6vw,4.5rem)] uppercase font-black m-0 mb-[20px] tracking-[2px] leading-[1.1] text-white">
             Prêt à faire vibrer

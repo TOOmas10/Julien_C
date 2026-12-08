@@ -16,19 +16,24 @@ export default function AuthErrorBanner() {
 
   useEffect(() => {
     if (!show) return;
-    const timer = setTimeout(() => router.replace("/", { scroll: false }), 4000);
+    const timer = setTimeout(() => router.replace("/", { scroll: false }), 6000);
     return () => clearTimeout(timer);
   }, [router, show]);
 
   if (!show) return null;
 
   return (
-    <div className="fixed top-[80px] left-1/2 -translate-x-1/2 z-[100] bg-[rgba(10,8,40,0.95)] border border-[rgba(200,40,70,0.5)] rounded-[10px] text-[rgba(255,100,120,0.9)] text-[14px] font-semibold py-[14px] px-[24px] flex items-center gap-[12px] tracking-[0.04em] shadow-[0_0_30px_rgba(180,30,60,0.15)] max-w-[calc(100vw-32px)] animate-[fadeOut_4s_ease-in-out_forwards]">
-      <span>🔒</span>
-      Vous devez être connecté pour accéder à cette page.
+    <div
+      role="alert"
+      className="fixed top-[80px] left-[16px] right-[16px] mx-auto max-w-[440px] md:max-w-fit z-[105] bg-[#0c0930] border border-[rgba(220,50,80,0.7)] rounded-[14px] shadow-[0_12px_40px_rgba(0,0,0,0.75),0_0_30px_rgba(180,30,60,0.25)] p-[20px] md:py-[14px] md:px-[24px] flex flex-col md:flex-row items-center gap-[12px] text-center md:text-left animate-[fadeOut_6s_ease-in-out_forwards]"
+    >
+      <span aria-hidden="true" className="text-[28px] md:text-[18px] leading-none">🔒</span>
+      <p className="m-0 text-[16px] md:text-[14px] font-semibold leading-[1.45] tracking-[0.02em] text-[#ff8a9b]">
+        Vous devez être connecté pour accéder à cette page.
+      </p>
       <Link
         href="/login"
-        className="text-white no-underline font-bold py-[5px] px-[14px] bg-[#3b2fb5] rounded-[6px] text-[12px] tracking-[0.08em] uppercase transition-[background] duration-[150ms] hover:bg-[#4c3dd4] shrink-0"
+        className="w-full md:w-auto text-white no-underline font-bold py-[12px] md:py-[5px] px-[14px] bg-[#3b2fb5] rounded-[8px] md:rounded-[6px] text-[13px] md:text-[12px] tracking-[0.08em] uppercase text-center transition-[background] duration-[150ms] hover:bg-[#4c3dd4] shrink-0"
       >
         Se connecter
       </Link>
