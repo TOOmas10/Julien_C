@@ -50,30 +50,15 @@ export default function HomePage() {
         id="hero"
         className="relative h-screen flex justify-center items-center flex-col overflow-hidden"
       >
-        {/* Ordinateur : image plein écran. Mobile : la même image, floutée et
-            assombrie, sert de fond de remplissage (en portrait, un « cover »
-            ne montrerait que le disque). */}
         <Image
           src="/3.png"
           alt=""
           fill
           priority
           quality={85}
-          sizes="(max-width: 767px) 140vw, 100vw"
-          className="object-cover object-center -z-10 scale-110 blur-[16px] brightness-[0.55] md:scale-100 md:blur-none md:brightness-100"
+          sizes="100vw"
+          className="object-cover object-center -z-10"
         />
-        {/* Mobile : image entière, cadrée comme sur ordinateur, bords fondus */}
-        <div className="md:hidden absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[140%] aspect-video -z-10 [mask-image:linear-gradient(to_bottom,transparent_0%,#000_18%,#000_82%,transparent_100%)]">
-          <Image
-            src="/3.png"
-            alt=""
-            fill
-            priority
-            quality={85}
-            sizes="(max-width: 767px) 140vw, 100vw"
-            className="object-cover object-center"
-          />
-        </div>
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.55)_0%,rgba(0,0,0,0.35)_50%,#000_100%)]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_60%,var(--primary-glow)_0%,transparent_55%)] opacity-40 pointer-events-none" />
         <p className="relative top-5 flex gap-[18px] items-center text-[0.95rem] uppercase text-[var(--text-muted)] tracking-[3px] select-none m-0 z-[1] animate-[fadeUp_1s_ease_0.3s_both]">
