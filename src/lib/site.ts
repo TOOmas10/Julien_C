@@ -44,9 +44,9 @@ export const LEGAL = {
 } as const;
 
 export const HOSTING = {
-  name: "Vercel Inc.",
-  address: "440 N Barranca Ave #4133, Covina, CA 91723, États-Unis",
-  url: "https://vercel.com",
+  name: "o2switch",
+  address: "Chemin des Pardiaux, 63000 Clermont-Ferrand, France — 04 44 44 60 40",
+  url: "https://www.o2switch.fr",
 } as const;
 
 /** Durée de conservation du choix cookies (recommandation CNIL : 6 mois). */

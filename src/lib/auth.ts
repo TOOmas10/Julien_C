@@ -21,7 +21,7 @@ const deletionReports = new Map<string, Parameters<typeof sendAccountDeletedDJ>[
 
 export const auth = betterAuth({
   database: prismaAdapter(prisma, {
-    provider: "postgresql",
+    provider: "mysql",
   }),
   emailAndPassword: {
     enabled: true,

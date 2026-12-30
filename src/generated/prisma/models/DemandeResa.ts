@@ -225,6 +225,7 @@ export type DemandeResaOrderByWithRelationInput = {
   prestation?: Prisma.PrestationOrderByWithRelationInput
   reservation?: Prisma.ReservationOrderByWithRelationInput
   soiree?: Prisma.SoireeOrderByWithRelationInput
+  _relevance?: Prisma.DemandeResaOrderByRelevanceInput
 }
 
 export type DemandeResaWhereUniqueInput = Prisma.AtLeast<{
@@ -323,6 +324,12 @@ export type DemandeResaListRelationFilter = {
 
 export type DemandeResaOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type DemandeResaOrderByRelevanceInput = {
+  fields: Prisma.DemandeResaOrderByRelevanceFieldEnum | Prisma.DemandeResaOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type DemandeResaCountOrderByAggregateInput = {
@@ -620,21 +627,7 @@ export type DemandeResaSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   soiree?: boolean | Prisma.DemandeResa$soireeArgs<ExtArgs>
 }, ExtArgs["result"]["demandeResa"]>
 
-export type DemandeResaSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  date?: boolean
-  infoComplementaires?: boolean
-  prestationId?: boolean
-  prestation?: boolean | Prisma.PrestationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["demandeResa"]>
 
-export type DemandeResaSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  date?: boolean
-  infoComplementaires?: boolean
-  prestationId?: boolean
-  prestation?: boolean | Prisma.PrestationDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["demandeResa"]>
 
 export type DemandeResaSelectScalar = {
   id?: boolean
@@ -648,12 +641,6 @@ export type DemandeResaInclude<ExtArgs extends runtime.Types.Extensions.Internal
   prestation?: boolean | Prisma.PrestationDefaultArgs<ExtArgs>
   reservation?: boolean | Prisma.DemandeResa$reservationArgs<ExtArgs>
   soiree?: boolean | Prisma.DemandeResa$soireeArgs<ExtArgs>
-}
-export type DemandeResaIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  prestation?: boolean | Prisma.PrestationDefaultArgs<ExtArgs>
-}
-export type DemandeResaIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  prestation?: boolean | Prisma.PrestationDefaultArgs<ExtArgs>
 }
 
 export type $DemandeResaPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -786,30 +773,6 @@ export interface DemandeResaDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends DemandeResaCreateManyArgs>(args?: Prisma.SelectSubset<T, DemandeResaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many DemandeResas and returns the data saved in the database.
-   * @param {DemandeResaCreateManyAndReturnArgs} args - Arguments to create many DemandeResas.
-   * @example
-   * // Create many DemandeResas
-   * const demandeResa = await prisma.demandeResa.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many DemandeResas and only return the `id`
-   * const demandeResaWithIdOnly = await prisma.demandeResa.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends DemandeResaCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, DemandeResaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DemandeResaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a DemandeResa.
    * @param {DemandeResaDeleteArgs} args - Arguments to delete one DemandeResa.
    * @example
@@ -872,36 +835,6 @@ export interface DemandeResaDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends DemandeResaUpdateManyArgs>(args: Prisma.SelectSubset<T, DemandeResaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more DemandeResas and returns the data updated in the database.
-   * @param {DemandeResaUpdateManyAndReturnArgs} args - Arguments to update many DemandeResas.
-   * @example
-   * // Update many DemandeResas
-   * const demandeResa = await prisma.demandeResa.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more DemandeResas and only return the `id`
-   * const demandeResaWithIdOnly = await prisma.demandeResa.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends DemandeResaUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, DemandeResaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$DemandeResaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one DemandeResa.
@@ -1336,29 +1269,6 @@ export type DemandeResaCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * DemandeResa createManyAndReturn
- */
-export type DemandeResaCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DemandeResa
-   */
-  select?: Prisma.DemandeResaSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the DemandeResa
-   */
-  omit?: Prisma.DemandeResaOmit<ExtArgs> | null
-  /**
-   * The data used to create many DemandeResas.
-   */
-  data: Prisma.DemandeResaCreateManyInput | Prisma.DemandeResaCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.DemandeResaIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * DemandeResa update
  */
 export type DemandeResaUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1400,36 +1310,6 @@ export type DemandeResaUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many DemandeResas to update.
    */
   limit?: number
-}
-
-/**
- * DemandeResa updateManyAndReturn
- */
-export type DemandeResaUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the DemandeResa
-   */
-  select?: Prisma.DemandeResaSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the DemandeResa
-   */
-  omit?: Prisma.DemandeResaOmit<ExtArgs> | null
-  /**
-   * The data used to update DemandeResas.
-   */
-  data: Prisma.XOR<Prisma.DemandeResaUpdateManyMutationInput, Prisma.DemandeResaUncheckedUpdateManyInput>
-  /**
-   * Filter which DemandeResas to update
-   */
-  where?: Prisma.DemandeResaWhereInput
-  /**
-   * Limit how many DemandeResas to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.DemandeResaIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

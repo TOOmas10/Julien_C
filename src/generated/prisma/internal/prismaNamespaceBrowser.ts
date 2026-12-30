@@ -218,12 +218,11 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
+export const RoleOrderByRelevanceFieldEnum = {
+  nom: 'nom'
 } as const
 
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+export type RoleOrderByRelevanceFieldEnum = (typeof RoleOrderByRelevanceFieldEnum)[keyof typeof RoleOrderByRelevanceFieldEnum]
 
 
 export const NullsOrder = {
@@ -232,4 +231,98 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const UserOrderByRelevanceFieldEnum = {
+  id: 'id',
+  email: 'email',
+  name: 'name',
+  image: 'image',
+  nom: 'nom',
+  prenom: 'prenom',
+  tel: 'tel'
+} as const
+
+export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const SessionOrderByRelevanceFieldEnum = {
+  id: 'id',
+  token: 'token',
+  ipAddress: 'ipAddress',
+  userAgent: 'userAgent',
+  userId: 'userId'
+} as const
+
+export type SessionOrderByRelevanceFieldEnum = (typeof SessionOrderByRelevanceFieldEnum)[keyof typeof SessionOrderByRelevanceFieldEnum]
+
+
+export const AccountOrderByRelevanceFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  providerId: 'providerId',
+  userId: 'userId',
+  accessToken: 'accessToken',
+  refreshToken: 'refreshToken',
+  idToken: 'idToken',
+  scope: 'scope',
+  password: 'password'
+} as const
+
+export type AccountOrderByRelevanceFieldEnum = (typeof AccountOrderByRelevanceFieldEnum)[keyof typeof AccountOrderByRelevanceFieldEnum]
+
+
+export const VerificationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  identifier: 'identifier',
+  value: 'value'
+} as const
+
+export type VerificationOrderByRelevanceFieldEnum = (typeof VerificationOrderByRelevanceFieldEnum)[keyof typeof VerificationOrderByRelevanceFieldEnum]
+
+
+export const PrestationOrderByRelevanceFieldEnum = {
+  type: 'type'
+} as const
+
+export type PrestationOrderByRelevanceFieldEnum = (typeof PrestationOrderByRelevanceFieldEnum)[keyof typeof PrestationOrderByRelevanceFieldEnum]
+
+
+export const EtatOrderByRelevanceFieldEnum = {
+  statut: 'statut'
+} as const
+
+export type EtatOrderByRelevanceFieldEnum = (typeof EtatOrderByRelevanceFieldEnum)[keyof typeof EtatOrderByRelevanceFieldEnum]
+
+
+export const DemandeResaOrderByRelevanceFieldEnum = {
+  infoComplementaires: 'infoComplementaires'
+} as const
+
+export type DemandeResaOrderByRelevanceFieldEnum = (typeof DemandeResaOrderByRelevanceFieldEnum)[keyof typeof DemandeResaOrderByRelevanceFieldEnum]
+
+
+export const ReservationOrderByRelevanceFieldEnum = {
+  userId: 'userId'
+} as const
+
+export type ReservationOrderByRelevanceFieldEnum = (typeof ReservationOrderByRelevanceFieldEnum)[keyof typeof ReservationOrderByRelevanceFieldEnum]
+
+
+export const AvisOrderByRelevanceFieldEnum = {
+  contenu: 'contenu',
+  userId: 'userId'
+} as const
+
+export type AvisOrderByRelevanceFieldEnum = (typeof AvisOrderByRelevanceFieldEnum)[keyof typeof AvisOrderByRelevanceFieldEnum]
+
+
+export const SoireeOrderByRelevanceFieldEnum = {
+  titre: 'titre',
+  lieu: 'lieu',
+  ville: 'ville',
+  description: 'description'
+} as const
+
+export type SoireeOrderByRelevanceFieldEnum = (typeof SoireeOrderByRelevanceFieldEnum)[keyof typeof SoireeOrderByRelevanceFieldEnum]
 

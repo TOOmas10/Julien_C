@@ -53,10 +53,12 @@ export default function PolitiqueConfidentialitePage() {
           Lors de la connexion : adresse IP et type de navigateur, enregistrés avec votre session pour
           sécuriser votre compte ;
         </li>
+        {GA_ID && (
         <li>
           Avec votre accord uniquement : statistiques de fréquentation (voir la{" "}
           <Link href="/cookies">politique cookies</Link>).
         </li>
+        )}
       </ul>
 
       <h2>3. Finalités et bases légales</h2>
@@ -85,10 +87,12 @@ export default function PolitiqueConfidentialitePage() {
               <td>Sécuriser le site et les comptes (sessions, prévention des abus)</td>
               <td>Intérêt légitime (art. 6.1.f)</td>
             </tr>
-            <tr>
-              <td>Mesurer l&apos;audience du site</td>
-              <td>Votre consentement via la bannière cookies (art. 6.1.a et art. 82 loi Informatique et Libertés)</td>
-            </tr>
+            {GA_ID && (
+              <tr>
+                <td>Mesurer l&apos;audience du site</td>
+                <td>Votre consentement via la bannière cookies (art. 6.1.a et art. 82 loi Informatique et Libertés)</td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
@@ -101,8 +105,7 @@ export default function PolitiqueConfidentialitePage() {
         confidentialité :
       </p>
       <ul>
-        <li><strong>Vercel Inc.</strong> (États-Unis) : hébergement du site, stockage des photos, mesure d&apos;audience anonyme ;</li>
-        <li><strong>Prisma Data, Inc.</strong> (États-Unis) : base de données, hébergée sur des serveurs situés dans l&apos;Union européenne ;</li>
+        <li><strong>o2switch</strong> (France) : hébergement du site, de la base de données et des photos ;</li>
         <li><strong>Resend</strong> (Plus Five Five, Inc., États-Unis) : envoi des emails liés à votre compte et à vos réservations ;</li>
         {GA_ID && (
           <li><strong>Google Ireland Ltd.</strong> : mesure d&apos;audience Google Analytics, uniquement si vous l&apos;acceptez.</li>
@@ -111,7 +114,8 @@ export default function PolitiqueConfidentialitePage() {
 
       <h2>5. Transferts hors de l&apos;Union européenne</h2>
       <p>
-        Certains prestataires sont établis aux États-Unis. Ces transferts sont encadrés par le cadre
+        Le site, la base de données et les photos sont hébergés en France. Seuls les autres prestataires
+        cités ci-dessus peuvent traiter des données aux États-Unis. Ces transferts sont encadrés par le cadre
         de protection des données UE–États-Unis (Data Privacy Framework) et/ou par les clauses
         contractuelles types adoptées par la Commission européenne.
       </p>

@@ -19,7 +19,7 @@ const DJ_EMAIL = () => process.env.DJ_EMAIL ?? "";
 
 /**
  * Planifie un envoi après la réponse HTTP : l'utilisateur n'attend pas,
- * et Vercel garde la fonction active jusqu'à la fin de l'envoi (waitUntil).
+ * l'envoi se termine en arrière-plan.
  * Hors contexte de requête (scripts…), l'envoi part directement.
  */
 export function sendLater(task: () => Promise<unknown>) {

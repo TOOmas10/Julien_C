@@ -248,6 +248,7 @@ export type SoireeOrderByWithRelationInput = {
   description?: Prisma.SortOrderInput | Prisma.SortOrder
   demandeResaId?: Prisma.SortOrderInput | Prisma.SortOrder
   demande?: Prisma.DemandeResaOrderByWithRelationInput
+  _relevance?: Prisma.SoireeOrderByRelevanceInput
 }
 
 export type SoireeWhereUniqueInput = Prisma.AtLeast<{
@@ -361,6 +362,12 @@ export type SoireeUncheckedUpdateManyInput = {
 export type SoireeNullableScalarRelationFilter = {
   is?: Prisma.SoireeWhereInput | null
   isNot?: Prisma.SoireeWhereInput | null
+}
+
+export type SoireeOrderByRelevanceInput = {
+  fields: Prisma.SoireeOrderByRelevanceFieldEnum | Prisma.SoireeOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type SoireeCountOrderByAggregateInput = {
@@ -506,27 +513,7 @@ export type SoireeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   demande?: boolean | Prisma.Soiree$demandeArgs<ExtArgs>
 }, ExtArgs["result"]["soiree"]>
 
-export type SoireeSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  titre?: boolean
-  date?: boolean
-  lieu?: boolean
-  ville?: boolean
-  description?: boolean
-  demandeResaId?: boolean
-  demande?: boolean | Prisma.Soiree$demandeArgs<ExtArgs>
-}, ExtArgs["result"]["soiree"]>
 
-export type SoireeSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  titre?: boolean
-  date?: boolean
-  lieu?: boolean
-  ville?: boolean
-  description?: boolean
-  demandeResaId?: boolean
-  demande?: boolean | Prisma.Soiree$demandeArgs<ExtArgs>
-}, ExtArgs["result"]["soiree"]>
 
 export type SoireeSelectScalar = {
   id?: boolean
@@ -540,12 +527,6 @@ export type SoireeSelectScalar = {
 
 export type SoireeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "titre" | "date" | "lieu" | "ville" | "description" | "demandeResaId", ExtArgs["result"]["soiree"]>
 export type SoireeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  demande?: boolean | Prisma.Soiree$demandeArgs<ExtArgs>
-}
-export type SoireeIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  demande?: boolean | Prisma.Soiree$demandeArgs<ExtArgs>
-}
-export type SoireeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   demande?: boolean | Prisma.Soiree$demandeArgs<ExtArgs>
 }
 
@@ -680,30 +661,6 @@ export interface SoireeDelegate<ExtArgs extends runtime.Types.Extensions.Interna
   createMany<T extends SoireeCreateManyArgs>(args?: Prisma.SelectSubset<T, SoireeCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Soirees and returns the data saved in the database.
-   * @param {SoireeCreateManyAndReturnArgs} args - Arguments to create many Soirees.
-   * @example
-   * // Create many Soirees
-   * const soiree = await prisma.soiree.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Soirees and only return the `id`
-   * const soireeWithIdOnly = await prisma.soiree.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends SoireeCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, SoireeCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SoireePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Soiree.
    * @param {SoireeDeleteArgs} args - Arguments to delete one Soiree.
    * @example
@@ -766,36 +723,6 @@ export interface SoireeDelegate<ExtArgs extends runtime.Types.Extensions.Interna
    * 
    */
   updateMany<T extends SoireeUpdateManyArgs>(args: Prisma.SelectSubset<T, SoireeUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Soirees and returns the data updated in the database.
-   * @param {SoireeUpdateManyAndReturnArgs} args - Arguments to update many Soirees.
-   * @example
-   * // Update many Soirees
-   * const soiree = await prisma.soiree.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Soirees and only return the `id`
-   * const soireeWithIdOnly = await prisma.soiree.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends SoireeUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, SoireeUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SoireePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Soiree.
@@ -1231,29 +1158,6 @@ export type SoireeCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
 }
 
 /**
- * Soiree createManyAndReturn
- */
-export type SoireeCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Soiree
-   */
-  select?: Prisma.SoireeSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Soiree
-   */
-  omit?: Prisma.SoireeOmit<ExtArgs> | null
-  /**
-   * The data used to create many Soirees.
-   */
-  data: Prisma.SoireeCreateManyInput | Prisma.SoireeCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SoireeIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Soiree update
  */
 export type SoireeUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1295,36 +1199,6 @@ export type SoireeUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Intern
    * Limit how many Soirees to update.
    */
   limit?: number
-}
-
-/**
- * Soiree updateManyAndReturn
- */
-export type SoireeUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Soiree
-   */
-  select?: Prisma.SoireeSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Soiree
-   */
-  omit?: Prisma.SoireeOmit<ExtArgs> | null
-  /**
-   * The data used to update Soirees.
-   */
-  data: Prisma.XOR<Prisma.SoireeUpdateManyMutationInput, Prisma.SoireeUncheckedUpdateManyInput>
-  /**
-   * Filter which Soirees to update
-   */
-  where?: Prisma.SoireeWhereInput
-  /**
-   * Limit how many Soirees to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.SoireeIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

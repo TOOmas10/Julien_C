@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { list } from "@vercel/blob";
+import { listPhotos } from "@/lib/photo-storage";
 import Footer from "@/components/footer";
 import PhotosClient from "./photos-client";
 import HeaderAvis from "@/components/header-avis";
@@ -10,17 +10,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/photos" },
 };
 
-// Page statique : la liste des photos n'est plus demandée à Vercel Blob à
-// chaque visite. Régénérée à chaque ajout/suppression (revalidatePath dans
+// Page statique : la liste des photos n'est pas relue à chaque visite. Régénérée à chaque ajout/suppression (revalidatePath dans
 // les actions) et au plus tard toutes les heures.
 export const revalidate = 3600;
 
 export default async function PhotosPage() {
-  let photos: string[] = [];
-  try {
-    const { blobs } = await list({ prefix: "gallery/" });
-    photos = blobs.map((b) => b.url);
-  } catch {}
+  const photos = await listPhotos();
 
   return (
     <>

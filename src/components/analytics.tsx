@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect } from "react";
-import { inject } from "@vercel/analytics";
 import { CONSENT_CHANGE_EVENT, readConsent } from "@/lib/consent";
 import { GA_ID } from "@/lib/cookies-catalog";
 
@@ -9,7 +8,6 @@ import { GA_ID } from "@/lib/cookies-catalog";
  * Charge les outils de mesure d'audience UNIQUEMENT après accord explicite
  * (bannière cookies), et les coupe immédiatement en cas de retrait.
  *
- * - Vercel Web Analytics : toujours disponible (sans cookie).
  * - Google Analytics 4 : activé seulement si NEXT_PUBLIC_GA_ID est défini.
  */
 
@@ -21,21 +19,10 @@ type GtagWindow = {
 
 const gaWindow = () => window as unknown as GtagWindow;
 
-let vercelLoaded = false;
 let gaLoaded = false;
 
 function hasAnalyticsConsent() {
   return readConsent()?.analytics === true;
-}
-
-function loadVercelAnalytics() {
-  if (vercelLoaded) return;
-  vercelLoaded = true;
-  inject({
-    mode: "production",
-    // Revérifie le consentement à chaque envoi : un retrait prend effet tout de suite.
-    beforeSend: (event) => (hasAnalyticsConsent() ? event : null),
-  });
 }
 
 function loadGoogleAnalytics() {
@@ -80,7 +67,6 @@ export default function Analytics() {
   useEffect(() => {
     function apply() {
       if (hasAnalyticsConsent()) {
-        loadVercelAnalytics();
         loadGoogleAnalytics();
       } else {
         disableGoogleAnalytics();

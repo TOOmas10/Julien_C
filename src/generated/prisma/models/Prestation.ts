@@ -199,6 +199,7 @@ export type PrestationOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   demandesResa?: Prisma.DemandeResaOrderByRelationAggregateInput
+  _relevance?: Prisma.PrestationOrderByRelevanceInput
 }
 
 export type PrestationWhereUniqueInput = Prisma.AtLeast<{
@@ -262,6 +263,12 @@ export type PrestationUpdateManyMutationInput = {
 export type PrestationUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   type?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type PrestationOrderByRelevanceInput = {
+  fields: Prisma.PrestationOrderByRelevanceFieldEnum | Prisma.PrestationOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type PrestationCountOrderByAggregateInput = {
@@ -378,15 +385,7 @@ export type PrestationSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   _count?: boolean | Prisma.PrestationCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["prestation"]>
 
-export type PrestationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  type?: boolean
-}, ExtArgs["result"]["prestation"]>
 
-export type PrestationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  type?: boolean
-}, ExtArgs["result"]["prestation"]>
 
 export type PrestationSelectScalar = {
   id?: boolean
@@ -398,8 +397,6 @@ export type PrestationInclude<ExtArgs extends runtime.Types.Extensions.InternalA
   demandesResa?: boolean | Prisma.Prestation$demandesResaArgs<ExtArgs>
   _count?: boolean | Prisma.PrestationCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type PrestationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type PrestationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $PrestationPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Prestation"
@@ -527,30 +524,6 @@ export interface PrestationDelegate<ExtArgs extends runtime.Types.Extensions.Int
   createMany<T extends PrestationCreateManyArgs>(args?: Prisma.SelectSubset<T, PrestationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Prestations and returns the data saved in the database.
-   * @param {PrestationCreateManyAndReturnArgs} args - Arguments to create many Prestations.
-   * @example
-   * // Create many Prestations
-   * const prestation = await prisma.prestation.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Prestations and only return the `id`
-   * const prestationWithIdOnly = await prisma.prestation.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends PrestationCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, PrestationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrestationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Prestation.
    * @param {PrestationDeleteArgs} args - Arguments to delete one Prestation.
    * @example
@@ -613,36 +586,6 @@ export interface PrestationDelegate<ExtArgs extends runtime.Types.Extensions.Int
    * 
    */
   updateMany<T extends PrestationUpdateManyArgs>(args: Prisma.SelectSubset<T, PrestationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Prestations and returns the data updated in the database.
-   * @param {PrestationUpdateManyAndReturnArgs} args - Arguments to update many Prestations.
-   * @example
-   * // Update many Prestations
-   * const prestation = await prisma.prestation.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Prestations and only return the `id`
-   * const prestationWithIdOnly = await prisma.prestation.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends PrestationUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, PrestationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PrestationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Prestation.
@@ -1073,25 +1016,6 @@ export type PrestationCreateManyArgs<ExtArgs extends runtime.Types.Extensions.In
 }
 
 /**
- * Prestation createManyAndReturn
- */
-export type PrestationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Prestation
-   */
-  select?: Prisma.PrestationSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Prestation
-   */
-  omit?: Prisma.PrestationOmit<ExtArgs> | null
-  /**
-   * The data used to create many Prestations.
-   */
-  data: Prisma.PrestationCreateManyInput | Prisma.PrestationCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * Prestation update
  */
 export type PrestationUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1121,32 +1045,6 @@ export type PrestationUpdateArgs<ExtArgs extends runtime.Types.Extensions.Intern
  * Prestation updateMany
  */
 export type PrestationUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update Prestations.
-   */
-  data: Prisma.XOR<Prisma.PrestationUpdateManyMutationInput, Prisma.PrestationUncheckedUpdateManyInput>
-  /**
-   * Filter which Prestations to update
-   */
-  where?: Prisma.PrestationWhereInput
-  /**
-   * Limit how many Prestations to update.
-   */
-  limit?: number
-}
-
-/**
- * Prestation updateManyAndReturn
- */
-export type PrestationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Prestation
-   */
-  select?: Prisma.PrestationSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Prestation
-   */
-  omit?: Prisma.PrestationOmit<ExtArgs> | null
   /**
    * The data used to update Prestations.
    */

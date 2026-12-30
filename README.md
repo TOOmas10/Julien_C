@@ -12,7 +12,7 @@ Site web professionnel pour DJ Julien C, permettant aux clients de consulter le 
 - [Système de réservation](#système-de-réservation)
 - [Emails automatiques](#emails-automatiques)
 - [Variables d'environnement](#variables-denvironnement)
-- [Déploiement Vercel](#déploiement-vercel)
+- [Déploiement o2switch](#déploiement-o2switch)
 - [Stack technique](#stack-technique)
 
 ---
@@ -28,7 +28,7 @@ Site web professionnel pour DJ Julien C, permettant aux clients de consulter le 
 - Page avis clients avec note étoiles
 - Page soirées à venir
 - SEO complet (sitemap, robots, Open Graph, Twitter Cards)
-- Bannière de consentement cookies avec Vercel Analytics conditionnel
+- Bannière de consentement cookies (affichée si Google Analytics est configuré)
 - Design responsive (mobile, tablette, desktop)
 
 ---
@@ -124,13 +124,16 @@ Le site utilise **Resend** pour envoyer des emails.
 Créer un fichier `.env` à la racine du projet (ne jamais commiter ce fichier) :
 
 ```env
-# Base de données (Prisma Postgres / Prisma Accelerate)
-DATABASE_URL="prisma+postgres://..."
-DIRECT_URL="postgresql://..."
+# Base de données MySQL/MariaDB (mot de passe : lettres et chiffres uniquement)
+DATABASE_URL="mysql://utilisateur:motdepasse@localhost:3306/base"
+
+# Dossier des photos, HORS du dossier du projet
+UPLOAD_DIR="/home/IDENTIFIANT/julien-c-photos"
 
 # Authentification (Better Auth)
 BETTER_AUTH_SECRET="une-clé-secrète-longue-et-aléatoire"
-NEXT_PUBLIC_APP_URL="https://votre-domaine.vercel.app"
+NEXT_PUBLIC_APP_URL="https://votre-domaine.fr"
+BETTER_AUTH_URL="https://votre-domaine.fr"
 
 # Emails (Resend)
 RESEND_API_KEY="re_..."
@@ -148,16 +151,30 @@ NEXT_PUBLIC_GA_ID="G-XXXXXXXXXX"
 
 ---
 
-## Déploiement Vercel
+## Déploiement o2switch
 
-1. Pusher le code sur GitHub
-2. Importer le repo sur [vercel.com](https://vercel.com) → **Add New Project**
-3. Dans **Environment Variables**, ajouter toutes les variables ci-dessus
-4. `NEXT_PUBLIC_APP_URL` doit être l'URL exacte du projet Vercel, ex : `https://julien-c.vercel.app`
-5. `BETTER_AUTH_URL` doit également être défini avec la même URL
-6. Cliquer **Deploy**
+### Première installation
 
-Vercel redéploie automatiquement à chaque push sur la branche `main`.
+1. **cPanel → Bases de données MySQL** : créer une base et un utilisateur, lui donner tous les privilèges.
+2. **cPanel → Autorisation SSH** : autoriser son adresse IP, puis `ssh identifiant@serveur.o2switch.net`.
+3. `git clone -b o2switch <adresse du repo> ~/julien-c`
+4. Créer `~/julien-c/.env` (voir ci-dessus), puis `chmod 600 ~/julien-c/.env`.
+5. **cPanel → Setup Node.js App** : Node 24, mode production, Application root `julien-c`,
+   startup file `server.js`. Ne pas utiliser le bouton « Run NPM Install ».
+6. `cd ~/julien-c && bash scripts/deploy.sh`
+
+### Reprise des données de Vercel (une seule fois)
+
+1. Sur le Mac, avec l'ancien `.env` : `node scripts/export-vercel.mjs`
+2. `scp -r migration-data identifiant@serveur.o2switch.net:julien-c/`
+3. En SSH, après le premier `deploy.sh` :
+   `export PATH=/opt/alt/alt-nodejs24/root/usr/bin:$PATH && node scripts/import-o2switch.mjs`
+4. Relancer `bash scripts/deploy.sh` pour régénérer les pages avec les données.
+5. Supprimer `migration-data/` des deux côtés (données personnelles).
+
+### Mises à jour
+
+`git push`, puis en SSH : `bash ~/julien-c/scripts/deploy.sh` (courte coupure possible pendant le build).
 
 ---
 
@@ -169,8 +186,7 @@ Vercel redéploie automatiquement à chaque push sur la branche `main`.
 | [TypeScript](https://typescriptlang.org) | Typage statique |
 | [Tailwind CSS](https://tailwindcss.com) | Styles utilitaires |
 | [Prisma](https://prisma.io) | ORM base de données |
-| [PostgreSQL](https://postgresql.org) | Base de données (via Prisma Postgres) |
+| MySQL / MariaDB | Base de données  |
 | [Better Auth](https://better-auth.com) | Authentification (sessions, inscription, connexion) |
 | [Resend](https://resend.com) | Envoi d'emails transactionnels |
-| [Vercel Analytics](https://vercel.com/analytics) | Analytics (conditionnel au consentement cookies) |
 | [Lucide React](https://lucide.dev) | Icônes |

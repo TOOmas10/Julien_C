@@ -225,6 +225,7 @@ export type ReservationOrderByWithRelationInput = {
   user?: Prisma.UserOrderByWithRelationInput
   demande?: Prisma.DemandeResaOrderByWithRelationInput
   etat?: Prisma.EtatOrderByWithRelationInput
+  _relevance?: Prisma.ReservationOrderByRelevanceInput
 }
 
 export type ReservationWhereUniqueInput = Prisma.AtLeast<{
@@ -322,6 +323,12 @@ export type ReservationOrderByRelationAggregateInput = {
 export type ReservationNullableScalarRelationFilter = {
   is?: Prisma.ReservationWhereInput | null
   isNot?: Prisma.ReservationWhereInput | null
+}
+
+export type ReservationOrderByRelevanceInput = {
+  fields: Prisma.ReservationOrderByRelevanceFieldEnum | Prisma.ReservationOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type ReservationUserIdDemandeResaIdCompoundUniqueInput = {
@@ -662,25 +669,7 @@ export type ReservationSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   etat?: boolean | Prisma.EtatDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["reservation"]>
 
-export type ReservationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  userId?: boolean
-  demandeResaId?: boolean
-  etatId?: boolean
-  date?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  demande?: boolean | Prisma.DemandeResaDefaultArgs<ExtArgs>
-  etat?: boolean | Prisma.EtatDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["reservation"]>
 
-export type ReservationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  userId?: boolean
-  demandeResaId?: boolean
-  etatId?: boolean
-  date?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  demande?: boolean | Prisma.DemandeResaDefaultArgs<ExtArgs>
-  etat?: boolean | Prisma.EtatDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["reservation"]>
 
 export type ReservationSelectScalar = {
   userId?: boolean
@@ -691,16 +680,6 @@ export type ReservationSelectScalar = {
 
 export type ReservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"userId" | "demandeResaId" | "etatId" | "date", ExtArgs["result"]["reservation"]>
 export type ReservationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  demande?: boolean | Prisma.DemandeResaDefaultArgs<ExtArgs>
-  etat?: boolean | Prisma.EtatDefaultArgs<ExtArgs>
-}
-export type ReservationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-  demande?: boolean | Prisma.DemandeResaDefaultArgs<ExtArgs>
-  etat?: boolean | Prisma.EtatDefaultArgs<ExtArgs>
-}
-export type ReservationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   demande?: boolean | Prisma.DemandeResaDefaultArgs<ExtArgs>
   etat?: boolean | Prisma.EtatDefaultArgs<ExtArgs>
@@ -836,30 +815,6 @@ export interface ReservationDelegate<ExtArgs extends runtime.Types.Extensions.In
   createMany<T extends ReservationCreateManyArgs>(args?: Prisma.SelectSubset<T, ReservationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Reservations and returns the data saved in the database.
-   * @param {ReservationCreateManyAndReturnArgs} args - Arguments to create many Reservations.
-   * @example
-   * // Create many Reservations
-   * const reservation = await prisma.reservation.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Reservations and only return the `userId`
-   * const reservationWithUserIdOnly = await prisma.reservation.createManyAndReturn({
-   *   select: { userId: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends ReservationCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ReservationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReservationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Reservation.
    * @param {ReservationDeleteArgs} args - Arguments to delete one Reservation.
    * @example
@@ -922,36 +877,6 @@ export interface ReservationDelegate<ExtArgs extends runtime.Types.Extensions.In
    * 
    */
   updateMany<T extends ReservationUpdateManyArgs>(args: Prisma.SelectSubset<T, ReservationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Reservations and returns the data updated in the database.
-   * @param {ReservationUpdateManyAndReturnArgs} args - Arguments to update many Reservations.
-   * @example
-   * // Update many Reservations
-   * const reservation = await prisma.reservation.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Reservations and only return the `userId`
-   * const reservationWithUserIdOnly = await prisma.reservation.updateManyAndReturn({
-   *   select: { userId: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends ReservationUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ReservationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReservationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Reservation.
@@ -1386,29 +1311,6 @@ export type ReservationCreateManyArgs<ExtArgs extends runtime.Types.Extensions.I
 }
 
 /**
- * Reservation createManyAndReturn
- */
-export type ReservationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Reservation
-   */
-  select?: Prisma.ReservationSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Reservation
-   */
-  omit?: Prisma.ReservationOmit<ExtArgs> | null
-  /**
-   * The data used to create many Reservations.
-   */
-  data: Prisma.ReservationCreateManyInput | Prisma.ReservationCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ReservationIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Reservation update
  */
 export type ReservationUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1450,36 +1352,6 @@ export type ReservationUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.I
    * Limit how many Reservations to update.
    */
   limit?: number
-}
-
-/**
- * Reservation updateManyAndReturn
- */
-export type ReservationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Reservation
-   */
-  select?: Prisma.ReservationSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Reservation
-   */
-  omit?: Prisma.ReservationOmit<ExtArgs> | null
-  /**
-   * The data used to update Reservations.
-   */
-  data: Prisma.XOR<Prisma.ReservationUpdateManyMutationInput, Prisma.ReservationUncheckedUpdateManyInput>
-  /**
-   * Filter which Reservations to update
-   */
-  where?: Prisma.ReservationWhereInput
-  /**
-   * Limit how many Reservations to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ReservationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

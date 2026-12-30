@@ -230,6 +230,7 @@ export type AvisOrderByWithRelationInput = {
   contenu?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  _relevance?: Prisma.AvisOrderByRelevanceInput
 }
 
 export type AvisWhereUniqueInput = Prisma.AtLeast<{
@@ -328,6 +329,12 @@ export type AvisListRelationFilter = {
 
 export type AvisOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type AvisOrderByRelevanceInput = {
+  fields: Prisma.AvisOrderByRelevanceFieldEnum | Prisma.AvisOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type AvisCountOrderByAggregateInput = {
@@ -494,23 +501,7 @@ export type AvisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["avis"]>
 
-export type AvisSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  date?: boolean
-  note?: boolean
-  contenu?: boolean
-  userId?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["avis"]>
 
-export type AvisSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  date?: boolean
-  note?: boolean
-  contenu?: boolean
-  userId?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["avis"]>
 
 export type AvisSelectScalar = {
   id?: boolean
@@ -522,12 +513,6 @@ export type AvisSelectScalar = {
 
 export type AvisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "date" | "note" | "contenu" | "userId", ExtArgs["result"]["avis"]>
 export type AvisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type AvisIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type AvisIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
@@ -660,30 +645,6 @@ export interface AvisDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
   createMany<T extends AvisCreateManyArgs>(args?: Prisma.SelectSubset<T, AvisCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Avis and returns the data saved in the database.
-   * @param {AvisCreateManyAndReturnArgs} args - Arguments to create many Avis.
-   * @example
-   * // Create many Avis
-   * const avis = await prisma.avis.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Avis and only return the `id`
-   * const avisWithIdOnly = await prisma.avis.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends AvisCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, AvisCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvisPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Avis.
    * @param {AvisDeleteArgs} args - Arguments to delete one Avis.
    * @example
@@ -746,36 +707,6 @@ export interface AvisDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * 
    */
   updateMany<T extends AvisUpdateManyArgs>(args: Prisma.SelectSubset<T, AvisUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Avis and returns the data updated in the database.
-   * @param {AvisUpdateManyAndReturnArgs} args - Arguments to update many Avis.
-   * @example
-   * // Update many Avis
-   * const avis = await prisma.avis.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Avis and only return the `id`
-   * const avisWithIdOnly = await prisma.avis.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends AvisUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, AvisUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AvisPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Avis.
@@ -1209,29 +1140,6 @@ export type AvisCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Avis createManyAndReturn
- */
-export type AvisCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Avis
-   */
-  select?: Prisma.AvisSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Avis
-   */
-  omit?: Prisma.AvisOmit<ExtArgs> | null
-  /**
-   * The data used to create many Avis.
-   */
-  data: Prisma.AvisCreateManyInput | Prisma.AvisCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AvisIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Avis update
  */
 export type AvisUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1273,36 +1181,6 @@ export type AvisUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
    * Limit how many Avis to update.
    */
   limit?: number
-}
-
-/**
- * Avis updateManyAndReturn
- */
-export type AvisUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Avis
-   */
-  select?: Prisma.AvisSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Avis
-   */
-  omit?: Prisma.AvisOmit<ExtArgs> | null
-  /**
-   * The data used to update Avis.
-   */
-  data: Prisma.XOR<Prisma.AvisUpdateManyMutationInput, Prisma.AvisUncheckedUpdateManyInput>
-  /**
-   * Filter which Avis to update
-   */
-  where?: Prisma.AvisWhereInput
-  /**
-   * Limit how many Avis to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.AvisIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

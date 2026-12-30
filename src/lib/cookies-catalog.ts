@@ -49,6 +49,9 @@ export const COOKIE_CATEGORIES: CookieCategory[] = [
       },
     ],
   },
+  // Sans outil de mesure configuré, la catégorie (et la bannière) disparaît.
+  ...(GA_ID
+    ? [
   {
     id: "analytics",
     title: "Mesure d'audience",
@@ -56,15 +59,6 @@ export const COOKIE_CATEGORIES: CookieCategory[] = [
       "Nous aident à savoir combien de personnes visitent le site, quelles pages les intéressent et comment elles nous ont trouvés (recherche Google, Instagram…). Désactivés tant que vous ne les acceptez pas.",
     required: false,
     cookies: [
-      {
-        name: "Vercel Web Analytics",
-        provider: "Vercel Inc. (États-Unis)",
-        purpose:
-          "Statistiques de fréquentation anonymes (pages vues, pays, type d'appareil, site d'origine). Ne dépose aucun cookie.",
-        duration: "Aucun cookie — données agrégées",
-      },
-      ...(GA_ID
-        ? [
             {
               name: "_ga",
               provider: "Google Analytics (Google Ireland Ltd.)",
@@ -77,8 +71,11 @@ export const COOKIE_CATEGORIES: CookieCategory[] = [
               purpose: "Conserve l'état de la visite en cours (pages consultées, durée).",
               duration: "13 mois",
             },
-          ]
-        : []),
     ],
   },
+      ] satisfies CookieCategory[]
+    : []),
 ];
+
+/** Un accord n'est à demander que s'il existe des cookies non indispensables. */
+export const NEEDS_CONSENT = COOKIE_CATEGORIES.some((c) => !c.required);

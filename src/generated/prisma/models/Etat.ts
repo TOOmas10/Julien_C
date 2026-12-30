@@ -199,6 +199,7 @@ export type EtatOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   statut?: Prisma.SortOrder
   reservations?: Prisma.ReservationOrderByRelationAggregateInput
+  _relevance?: Prisma.EtatOrderByRelevanceInput
 }
 
 export type EtatWhereUniqueInput = Prisma.AtLeast<{
@@ -262,6 +263,12 @@ export type EtatUpdateManyMutationInput = {
 export type EtatUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   statut?: Prisma.StringFieldUpdateOperationsInput | string
+}
+
+export type EtatOrderByRelevanceInput = {
+  fields: Prisma.EtatOrderByRelevanceFieldEnum | Prisma.EtatOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type EtatCountOrderByAggregateInput = {
@@ -378,15 +385,7 @@ export type EtatSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   _count?: boolean | Prisma.EtatCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["etat"]>
 
-export type EtatSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  statut?: boolean
-}, ExtArgs["result"]["etat"]>
 
-export type EtatSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  statut?: boolean
-}, ExtArgs["result"]["etat"]>
 
 export type EtatSelectScalar = {
   id?: boolean
@@ -398,8 +397,6 @@ export type EtatInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   reservations?: boolean | Prisma.Etat$reservationsArgs<ExtArgs>
   _count?: boolean | Prisma.EtatCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type EtatIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
-export type EtatIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
 
 export type $EtatPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Etat"
@@ -527,30 +524,6 @@ export interface EtatDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
   createMany<T extends EtatCreateManyArgs>(args?: Prisma.SelectSubset<T, EtatCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Etats and returns the data saved in the database.
-   * @param {EtatCreateManyAndReturnArgs} args - Arguments to create many Etats.
-   * @example
-   * // Create many Etats
-   * const etat = await prisma.etat.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Etats and only return the `id`
-   * const etatWithIdOnly = await prisma.etat.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends EtatCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, EtatCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EtatPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Etat.
    * @param {EtatDeleteArgs} args - Arguments to delete one Etat.
    * @example
@@ -613,36 +586,6 @@ export interface EtatDelegate<ExtArgs extends runtime.Types.Extensions.InternalA
    * 
    */
   updateMany<T extends EtatUpdateManyArgs>(args: Prisma.SelectSubset<T, EtatUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Etats and returns the data updated in the database.
-   * @param {EtatUpdateManyAndReturnArgs} args - Arguments to update many Etats.
-   * @example
-   * // Update many Etats
-   * const etat = await prisma.etat.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Etats and only return the `id`
-   * const etatWithIdOnly = await prisma.etat.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends EtatUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, EtatUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EtatPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Etat.
@@ -1073,25 +1016,6 @@ export type EtatCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Internal
 }
 
 /**
- * Etat createManyAndReturn
- */
-export type EtatCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Etat
-   */
-  select?: Prisma.EtatSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Etat
-   */
-  omit?: Prisma.EtatOmit<ExtArgs> | null
-  /**
-   * The data used to create many Etats.
-   */
-  data: Prisma.EtatCreateManyInput | Prisma.EtatCreateManyInput[]
-  skipDuplicates?: boolean
-}
-
-/**
  * Etat update
  */
 export type EtatUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1121,32 +1045,6 @@ export type EtatUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
  * Etat updateMany
  */
 export type EtatUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * The data used to update Etats.
-   */
-  data: Prisma.XOR<Prisma.EtatUpdateManyMutationInput, Prisma.EtatUncheckedUpdateManyInput>
-  /**
-   * Filter which Etats to update
-   */
-  where?: Prisma.EtatWhereInput
-  /**
-   * Limit how many Etats to update.
-   */
-  limit?: number
-}
-
-/**
- * Etat updateManyAndReturn
- */
-export type EtatUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Etat
-   */
-  select?: Prisma.EtatSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Etat
-   */
-  omit?: Prisma.EtatOmit<ExtArgs> | null
   /**
    * The data used to update Etats.
    */
