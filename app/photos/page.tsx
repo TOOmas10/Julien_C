@@ -10,9 +10,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/photos" },
 };
 
-// Page statique : la liste des photos n'est pas relue à chaque visite. Régénérée à chaque ajout/suppression (revalidatePath dans
-// les actions) et au plus tard toutes les heures.
-export const revalidate = 3600;
+// Rendue à chaque visite : le site est compilé sur le Mac, sans accès à la base
+// ni aux photos du serveur (toutes deux locales au serveur, donc rapides à lire).
+export const dynamic = "force-dynamic";
 
 export default async function PhotosPage() {
   const photos = await listPhotos();

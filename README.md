@@ -153,28 +153,46 @@ NEXT_PUBLIC_GA_ID="G-XXXXXXXXXX"
 
 ## Déploiement o2switch
 
-### Première installation
+Le site tourne dans une **lune** (sous-compte o2switch isolé). Le Linux d'o2switch est trop
+ancien pour Turbopack : le site est compilé sur le Mac, puis `.next` est envoyé au serveur.
 
-1. **cPanel → Bases de données MySQL** : créer une base et un utilisateur, lui donner tous les privilèges.
-2. **cPanel → Autorisation SSH** : autoriser son adresse IP, puis `ssh identifiant@serveur.o2switch.net`.
-3. `git clone -b o2switch <adresse du repo> ~/julien-c`
-4. Créer `~/julien-c/.env` (voir ci-dessus), puis `chmod 600 ~/julien-c/.env`.
-5. **cPanel → Setup Node.js App** : Node 24, mode production, Application root `julien-c`,
-   startup file `server.js`. Ne pas utiliser le bouton « Run NPM Install ».
-6. `cd ~/julien-c && bash scripts/deploy.sh`
+### Réglages sur le Mac
+
+Fichier `.env.deploy` à la racine (ignoré par Git) :
+
+```env
+SERVEUR=IDENTIFIANT_LUNE@SERVEUR.o2switch.net
+SITE_URL=https://votre-domaine.fr
+```
+
+### Première installation (dans le cPanel de la lune)
+
+1. **Bases de données MySQL** : créer une base et un utilisateur avec tous les privilèges.
+2. En SSH, créer une clé, l'ajouter dans GitHub (Settings → Deploy keys) et, dans `~/.ssh/config`,
+   passer par `ssh.github.com` port `443` (le port 22 vers GitHub est bloqué).
+3. `git clone -b o2switch git@github-julien:TOOmas10/Julien_C.git ~/julien-c`
+4. Créer `~/julien-c/.env` (variables ci-dessus), puis `chmod 600 ~/julien-c/.env`.
+5. **Setup Node.js App** : Node 24, Production, root `julien-c`, startup file `server.js`.
+   Ne pas utiliser « Run NPM Install ».
+6. Sur le Mac : `bash scripts/deploy.sh`, puis **Restart** dans cPanel.
+7. Une fois le certificat créé, sur le serveur : `bash ~/julien-c/scripts/https.sh`
 
 ### Reprise des données de Vercel (une seule fois)
 
 1. Sur le Mac, avec l'ancien `.env` : `node scripts/export-vercel.mjs`
-2. `scp -r migration-data identifiant@serveur.o2switch.net:julien-c/`
-3. En SSH, après le premier `deploy.sh` :
-   `export PATH=/opt/alt/alt-nodejs24/root/usr/bin:$PATH && node scripts/import-o2switch.mjs`
-4. Relancer `bash scripts/deploy.sh` pour régénérer les pages avec les données.
-5. Supprimer `migration-data/` des deux côtés (données personnelles).
+2. `scp -r migration-data IDENTIFIANT_LUNE@SERVEUR.o2switch.net:julien-c/`
+3. Sur le serveur, après le premier déploiement, dans `~/julien-c` :
+   `/opt/alt/alt-nodejs24/root/usr/bin/node scripts/import-o2switch.mjs`
+4. Supprimer `migration-data/` des deux côtés (données personnelles).
 
 ### Mises à jour
 
-`git push`, puis en SSH : `bash ~/julien-c/scripts/deploy.sh` (courte coupure possible pendant le build).
+Sur le Mac : commit, `git push`, puis `bash scripts/deploy.sh`.
+
+### Changer de domaine
+
+Modifier `SITE_URL` dans `.env.deploy`, ainsi que `BETTER_AUTH_URL` et `NEXT_PUBLIC_APP_URL`
+dans le `.env` du serveur, puis relancer `bash scripts/deploy.sh`.
 
 ---
 

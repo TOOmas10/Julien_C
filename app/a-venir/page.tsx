@@ -13,9 +13,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/a-venir" },
 };
 
-// Page statique, régénérée à chaque ajout/suppression de soirée
-// (revalidatePath dans les actions) et au plus tard toutes les heures.
-export const revalidate = 3600;
+// Rendue à chaque visite : le site est compilé sur le Mac, sans accès à la base
+// ni aux photos du serveur (toutes deux locales au serveur, donc rapides à lire).
+export const dynamic = "force-dynamic";
 
 // Les dates sont saisies et stockées en « heure murale » UTC :
 // on les formate en UTC pour un affichage identique quel que soit le serveur.

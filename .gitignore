@@ -45,3 +45,6 @@ next-env.d.ts
 /uploads
 /migration-data
 /tmp
+
+# document personnel
+/README.pdf

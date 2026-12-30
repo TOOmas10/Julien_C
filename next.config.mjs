@@ -1,4 +1,7 @@
-import type { NextConfig } from "next";
+// En .mjs et non en .ts : sinon Next.js charge son compilateur à chaque démarrage,
+// et celui-ci ne fonctionne pas sur le Linux d'o2switch.
+
+const siteUrl = new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000");
 
 const securityHeaders = [
   { key: "X-DNS-Prefetch-Control", value: "on" },
@@ -29,11 +32,9 @@ const securityHeaders = [
   },
 ];
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   devIndicators: false,
-  // o2switch peut lancer plusieurs processus : sans cache en mémoire, tous
-  // relisent les pages régénérées sur le disque et affichent la même chose.
-  cacheMaxMemorySize: 0,
   experimental: {
     serverActions: {
       bodySizeLimit: "6mb",
@@ -42,6 +43,17 @@ const nextConfig: NextConfig = {
   images: {
     // Fichiers de public/ et photos de la galerie (app/media/[nom]/route.ts)
     localPatterns: [{ pathname: "/**", search: "" }],
+  },
+  // www → adresse principale : la connexion n'est acceptée que sur celle-ci.
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: `www.${siteUrl.hostname}` }],
+        destination: `${siteUrl.origin}/:path*`,
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [

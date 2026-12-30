@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "/avis" },
 };
 
-// Page statique, régénérée à chaque nouvel avis / suppression
-// (revalidatePath dans les actions) et au plus tard toutes les heures.
-export const revalidate = 3600;
+// Rendue à chaque visite : le site est compilé sur le Mac, sans accès à la base
+// ni aux photos du serveur (toutes deux locales au serveur, donc rapides à lire).
+export const dynamic = "force-dynamic";
 
 export default async function AvisPage() {
   const avisRaw = await prisma.avis.findMany({
