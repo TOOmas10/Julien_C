@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <>
-      <Header />
+      <Header home />
       <main className="min-h-screen bg-black flex flex-col justify-center items-center text-center px-[6vw] relative overflow-hidden">
         {/* Radial glow */}
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(8,0,115,0.6)_0%,transparent_65%)] pointer-events-none" />

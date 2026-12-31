@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import AnimateOnScroll from "@/components/animate-on-scroll";
+import { clientOf } from "@/lib/client-info";
 import { prisma } from "@/lib/prisma";
 import Footer from "@/components/footer";
-import HeaderAvis from "@/components/header-avis";
+import Header from "@/components/header";
 import AdminTable from "./admin-table";
 
 export const metadata: Metadata = {
@@ -20,27 +21,22 @@ export default async function AdminPage() {
     include: {
       user: true,
       demande: { include: { prestation: true } },
-      etat: true,
     },
     orderBy: { demande: { date: "desc" } },
   });
 
   const serialized = reservations.map((r) => ({
     demandeResaId: r.demandeResaId,
-    prenom: r.user.prenom ?? r.user.name.split(" ")[0],
-    nom: r.user.nom ?? r.user.name.split(" ").slice(1).join(" "),
-    email: r.user.email,
-    tel: r.user.tel,
+    ...clientOf(r.user),
     date: r.demande.date.toLocaleDateString("fr-FR"),
     prestationType: r.demande.prestation.type,
     infoComplementaires: r.demande.infoComplementaires,
-    statut: r.etat.statut,
     etatId: r.etatId,
   }));
 
   return (
     <>
-      <HeaderAvis />
+      <Header />
 
       <main className="min-h-screen w-screen bg-[linear-gradient(160deg,#0a0a14_0%,#0d0a2e_50%,#0a0a14_100%)] pt-[80px] px-[24px] pb-[60px]">
         <div className="max-w-[1200px] mx-auto">

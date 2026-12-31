@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import Footer from "@/components/footer";
 import SoireeList from "./soiree-list";
-import HeaderAvis from "@/components/header-avis";
+import Header from "@/components/header";
 import JsonLd from "@/components/json-ld";
 import { SITE } from "@/lib/site";
 import type { Soiree } from "@/generated/prisma/client";
@@ -79,7 +79,7 @@ export default async function AVenirPage() {
   return (
     <>
       {eventsJsonLd.length > 0 && <JsonLd data={eventsJsonLd} />}
-      <HeaderAvis />
+      <Header />
 
       <main className="min-h-screen bg-[linear-gradient(160deg,#0a0a14_0%,#0d0a2e_50%,#0a0a14_100%)] pt-[80px] px-[16px] md:px-[24px] pb-[60px]">
         <div className="max-w-[860px] mx-auto pt-[20px]">

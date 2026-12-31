@@ -40,7 +40,7 @@ export const LEGAL = {
    *   { name: "Nom du médiateur", url: "https://site-du-mediateur.fr" }
    */
   mediator: null as { name: string; url: string } | null,
-  lastUpdated: "15 novembre 2026",
+  lastUpdated: "31 décembre 2026",
 } as const;
 
 export const HOSTING = {

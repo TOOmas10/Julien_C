@@ -5,7 +5,7 @@
  */
 import { CONSENT_MAX_AGE_DAYS } from "./site";
 
-export type Consent = {
+type Consent = {
   /** Version des catégories : l'incrémenter pour redemander le consentement. */
   v: number;
   analytics: boolean;
@@ -13,8 +13,8 @@ export type Consent = {
   t: number;
 };
 
-export const CONSENT_VERSION = 1;
-export const CONSENT_COOKIE = "jc_consent";
+const CONSENT_VERSION = 1;
+const CONSENT_COOKIE = "jc_consent";
 /** Émis quand le choix change. */
 export const CONSENT_CHANGE_EVENT = "jc:consent-change";
 /** Émis pour rouvrir le panneau de préférences (lien « Gérer les cookies »). */
@@ -57,7 +57,7 @@ export function writeConsent(analytics: boolean, opts: { silent?: boolean } = {}
     `; Max-Age=${CONSENT_MAX_AGE_DAYS * 24 * 60 * 60}; Path=/; SameSite=Lax${secure}`;
 
   if (!analytics) clearAnalyticsCookies();
-  if (!opts.silent) window.dispatchEvent(new CustomEvent(CONSENT_CHANGE_EVENT, { detail: consent }));
+  if (!opts.silent) window.dispatchEvent(new Event(CONSENT_CHANGE_EVENT));
   return consent;
 }
 
@@ -66,7 +66,7 @@ export function openConsentPreferences() {
 }
 
 /** Supprime les cookies de mesure d'audience déjà déposés (_ga, _ga_XXXX…). */
-export function clearAnalyticsCookies() {
+function clearAnalyticsCookies() {
   const names = document.cookie
     .split("; ")
     .map((c) => c.split("=")[0])

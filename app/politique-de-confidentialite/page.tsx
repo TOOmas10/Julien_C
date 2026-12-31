@@ -54,10 +54,10 @@ export default function PolitiqueConfidentialitePage() {
           sécuriser votre compte ;
         </li>
         {GA_ID && (
-        <li>
-          Avec votre accord uniquement : statistiques de fréquentation (voir la{" "}
-          <Link href="/cookies">politique cookies</Link>).
-        </li>
+          <li>
+            Avec votre accord uniquement : statistiques de fréquentation (voir la{" "}
+            <Link href="/cookies">politique cookies</Link>).
+          </li>
         )}
       </ul>
 
@@ -114,8 +114,7 @@ export default function PolitiqueConfidentialitePage() {
 
       <h2>5. Transferts hors de l&apos;Union européenne</h2>
       <p>
-        Le site, la base de données et les photos sont hébergés en France. Seuls les autres prestataires
-        cités ci-dessus peuvent traiter des données aux États-Unis. Ces transferts sont encadrés par le cadre
+        Le site, la base de données et les photos sont hébergés en France. {GA_ID ? "Resend et Google peuvent" : "Seul Resend, qui envoie les emails, peut"} traiter des données aux États-Unis. Ces transferts sont encadrés par le cadre
         de protection des données UE–États-Unis (Data Privacy Framework) et/ou par les clauses
         contractuelles types adoptées par la Commission européenne.
       </p>
@@ -126,7 +125,9 @@ export default function PolitiqueConfidentialitePage() {
         <li><strong>Demandes de réservation</strong> : durée de la relation, puis 3 ans ; les éléments nécessaires à la preuve d&apos;une prestation réalisée peuvent être archivés 5 ans (prescription civile) ;</li>
         <li><strong>Avis</strong> : jusqu&apos;à leur suppression par vous ou la suppression de votre compte ;</li>
         <li><strong>Sessions de connexion</strong> (adresse IP, navigateur) : 7 jours ;</li>
-        <li><strong>Choix cookies</strong> : 6 mois ; cookies de mesure d&apos;audience : 13 mois maximum.</li>
+        {GA_ID && (
+          <li><strong>Choix cookies</strong> : 6 mois ; cookies de mesure d&apos;audience : 13 mois maximum.</li>
+        )}
       </ul>
 
       <h2>7. Vos droits</h2>
@@ -136,7 +137,7 @@ export default function PolitiqueConfidentialitePage() {
         <li>droit de <strong>rectification</strong> : modifiable directement dans <Link href="/profil">Mon profil</Link> ;</li>
         <li>droit à l&apos;<strong>effacement</strong> : bouton « Supprimer mon compte » dans <Link href="/profil">Mon profil</Link> (compte, réservations et avis sont supprimés) ;</li>
         <li>droits d&apos;<strong>opposition</strong> et de <strong>limitation</strong> du traitement ;</li>
-        <li>droit de <strong>retirer votre consentement</strong> à tout moment (avis, cookies : <CookieSettingsButton className="underline cursor-pointer bg-transparent border-none p-0 text-[rgba(160,140,255,0.95)] hover:text-white">gérer les cookies</CookieSettingsButton>) ;</li>
+        <li>droit de <strong>retirer votre consentement</strong> à tout moment (avis{GA_ID && <>, cookies : <CookieSettingsButton className="underline cursor-pointer bg-transparent border-none p-0 text-[rgba(160,140,255,0.95)] hover:text-white">gérer les cookies</CookieSettingsButton></>}) ;</li>
         <li>droit de définir des directives sur le sort de vos données après votre décès.</li>
       </ul>
       <p>

@@ -8,13 +8,8 @@ import { authClient } from "@/lib/auth-client";
 import { updateProfile } from "@/lib/actions/auth";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { buttonClass, inputClass, titleClass } from "@/lib/form-classes";
 
-const inputClass =
-  "appearance-none w-[78%] bg-[rgba(255,255,255,0.05)] border border-[rgba(80,60,200,0.35)] rounded-lg text-[rgba(220,215,255,0.9)] text-[13px] py-[9px] px-[14px] outline-none flex mx-auto my-[6px] transition-[border-color] duration-[150ms] placeholder:text-[rgba(140,120,200,0.45)] focus:border-[rgba(120,100,255,0.6)]";
-const buttonClass =
-  "w-[78%] py-[10px] border-none rounded-lg text-white text-[12px] font-bold tracking-[0.1em] uppercase cursor-pointer block mx-auto mt-[8px] transition-[background] duration-[150ms] disabled:opacity-50 disabled:cursor-not-allowed h-auto";
-const labelClass =
-  "text-white text-[1.1em] font-black tracking-[0.15em] uppercase flex justify-center pt-[22px] pb-[14px] m-0";
 const separatorLabelClass =
   "text-[rgba(140,120,255,0.6)] text-[0.7em] font-bold tracking-[0.12em] uppercase flex justify-center pt-[14px] pb-[4px] m-0";
 
@@ -41,7 +36,7 @@ export default function ProfilForm({ initial, isAdmin }: { initial: Initial; isA
     <main className="flex flex-col gap-[20px] justify-center items-center min-h-screen bg-[linear-gradient(160deg,#0a0a14_0%,#0d0a2e_50%,#0a0a14_100%)] px-4 py-[40px]">
       <div className="w-full max-w-[340px] rounded-[18px] overflow-hidden relative border border-[rgba(80,60,200,0.4)] shadow-[0_0_60px_rgba(40,20,180,0.2),0_0_0_1px_rgba(100,80,255,0.08)] bg-[rgba(10,8,40,0.95)] pb-[24px] animate-[scaleIn_0.45s_ease_both]">
         <Form action={formAction} className="flex flex-col">
-          <h1 className={labelClass}>Mon profil</h1>
+          <h1 className={titleClass}>Mon profil</h1>
 
           <Input className={inputClass} type="text" name="nom" placeholder="Nom" required value={form.nom} onChange={set("nom")} autoComplete="family-name" />
           <Input className={inputClass} type="text" name="prenom" placeholder="Prénom" required value={form.prenom} onChange={set("prenom")} autoComplete="given-name" />

@@ -6,9 +6,8 @@ import Link from "next/link";
 import { authClient } from "@/lib/auth-client";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { inputClass } from "@/lib/form-classes";
 
-const inputClass =
-  "appearance-none w-[78%] bg-[rgba(255,255,255,0.05)] border border-[rgba(80,60,200,0.35)] rounded-lg text-[rgba(220,215,255,0.9)] text-[13px] py-[9px] px-[14px] outline-none flex mx-auto my-[6px] transition-[border-color] duration-[150ms] placeholder:text-[rgba(140,120,200,0.45)] focus:border-[rgba(120,100,255,0.6)]";
 const buttonClass =
   "w-[78%] py-[10px] bg-[#3b2fb5] border-none rounded-lg text-white text-[12px] font-bold tracking-[0.1em] uppercase cursor-pointer block mx-auto mt-[12px] transition-[background] duration-[150ms] hover:bg-[#4c3dd4] disabled:opacity-50 disabled:cursor-not-allowed h-auto";
 const labelClass =

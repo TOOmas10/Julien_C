@@ -6,8 +6,8 @@ import UserMenu from "./user-menu";
 
 /**
  * Bouton « Connexion » ou menu utilisateur, résolu côté navigateur.
- * Le header n'a ainsi plus besoin de lire la session côté serveur, ce qui
- * permet de servir les pages publiques en statique (depuis le CDN).
+ * Le header n'a ainsi pas besoin de lire la session côté serveur, ce qui
+ * permet à l'accueil et aux pages légales de rester statiques.
  */
 export default function AuthSlot() {
   const { data, isPending } = authClient.useSession();

@@ -6,27 +6,6 @@ import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 
-export async function signup(formData: FormData) {
-  const email = formData.get("email") as string;
-  const password = formData.get("password") as string;
-  const nom = formData.get("nom") as string;
-  const prenom = formData.get("prenom") as string;
-  const tel = (formData.get("tel") as string) || undefined;
-  const name = `${prenom} ${nom}`.trim();
-
-  const result = await auth.api.signUpEmail({
-    body: { email, password, name, nom, prenom, tel },
-    headers: await headers(),
-    asResponse: true,
-  });
-
-  if (!result.ok) {
-    return { error: "Erreur lors de l'inscription. Cet email est peut-être déjà utilisé." };
-  }
-
-  redirect("/");
-}
-
 type ProfileState = { error?: string; success?: boolean } | undefined;
 
 export async function updateProfile(

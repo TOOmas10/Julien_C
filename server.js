@@ -16,6 +16,12 @@ const handle = app.getRequestHandler();
 app
   .prepare()
   .then(() => {
+    // Après un formulaire suivi d'une redirection, Next.js s'appelle lui-même avec
+    // les cookies du visiteur. Sans adresse connue, il viserait localhost:3000, qui
+    // peut appartenir à un autre programme du serveur mutualisé.
+    // (prepare() vient de charger le fichier .env.)
+    process.env.__NEXT_PRIVATE_ORIGIN = new URL(process.env.BETTER_AUTH_URL).origin;
+
     createServer((req, res) => handle(req, res)).listen(port);
   })
   .catch((err) => {
