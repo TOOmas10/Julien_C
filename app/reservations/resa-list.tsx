@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { deleteReservation } from "@/lib/actions/reservations";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { deleteButtonClass } from "@/lib/form-classes";
 import AnimateOnScroll from "@/components/animate-on-scroll";
 
 type Resa = {
@@ -71,7 +72,7 @@ export default function ResaList({ reservations }: { reservations: Resa[] }) {
               </Link>
               <Button
                 onClick={() => handleDelete(r.demandeResaId)}
-                className="px-[16px] py-[7px] bg-transparent border border-[rgba(200,40,70,0.35)] rounded-[7px] text-[rgba(255,100,120,0.75)] text-[12px] font-semibold tracking-[0.06em] uppercase cursor-pointer transition-all duration-150 hover:bg-[rgba(180,30,60,0.2)] hover:border-[rgba(220,50,80,0.6)] hover:text-[#ff6478] h-auto"
+                className={deleteButtonClass}
               >
                 Supprimer
               </Button>

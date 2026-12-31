@@ -49,8 +49,7 @@ export default function MentionsLegalesPage() {
         .
       </p>
       <p>
-        La base de données est hébergée par Prisma Data, Inc. sur des serveurs situés dans
-        l&apos;Union européenne.
+        La base de données et les photos sont stockées chez le même hébergeur, en France.
       </p>
 
       <h2>Propriété intellectuelle</h2>

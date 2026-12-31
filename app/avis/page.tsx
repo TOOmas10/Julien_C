@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
-import HeaderAvis from "@/components/header-avis";
+import Header from "@/components/header";
 import Footer from "@/components/footer";
 import AvisList from "./avis-list";
 import AvisForm from "./avis-form";
@@ -34,7 +34,7 @@ export default async function AvisPage() {
 
   return (
     <>
-      <HeaderAvis />
+      <Header />
 
       <main className="min-h-screen bg-[linear-gradient(160deg,#0a0a14_0%,#0d0a2e_50%,#0a0a14_100%)] pt-[80px] px-[16px] md:px-[24px] pb-[60px]">
         <div className="max-w-[760px] mx-auto flex flex-col gap-[36px] pt-[20px]">

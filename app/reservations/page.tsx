@@ -2,23 +2,22 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/session";
 import AnimateOnScroll from "@/components/animate-on-scroll";
+import { prisma } from "@/lib/prisma";
+import Footer from "@/components/footer";
+import ResaList from "./resa-list";
+import Header from "@/components/header";
 
 export const metadata: Metadata = {
   title: "Mes réservations",
   robots: { index: false, follow: false },
 };
-import { prisma } from "@/lib/prisma";
-import Footer from "@/components/footer";
-import ResaList from "./resa-list";
-import HeaderAvis from "@/components/header-avis";
 
 export default async function ReservationsPage() {
   const session = await getSession();
   if (!session) redirect("/?auth_error=1");
-  const user = session.user;
 
   const reservations = await prisma.reservation.findMany({
-    where: { userId: user.id },
+    where: { userId: session.user.id },
     include: {
       demande: { include: { prestation: true } },
       etat: true,
@@ -36,7 +35,7 @@ export default async function ReservationsPage() {
 
   return (
     <>
-      <HeaderAvis />
+      <Header />
 
       <main className="min-h-screen w-screen bg-[linear-gradient(160deg,#0a0a14_0%,#0d0a2e_50%,#0a0a14_100%)] pt-[80px] px-[16px] md:px-[24px] pb-[60px]">
         <div className="max-w-[860px] mx-auto">

@@ -24,7 +24,7 @@ export default async function ModifierReservationPage({ params }: { params: Para
   const [reservation, prestations] = await Promise.all([
     prisma.reservation.findUnique({
       where: { demandeResaId: idNum },
-      include: { demande: { include: { prestation: true } } },
+      include: { demande: true },
     }),
     getPrestations(),
   ]);

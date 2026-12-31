@@ -8,7 +8,7 @@ import {
   readConsent,
   writeConsent,
 } from "@/lib/consent";
-import { COOKIE_CATEGORIES, type CookieCategory } from "@/lib/cookies-catalog";
+import { COOKIE_CATEGORIES, NEEDS_CONSENT, type CookieCategory } from "@/lib/cookies-catalog";
 
 const ICONS = { necessary: ShieldCheck, analytics: BarChart3 } as const;
 
@@ -21,7 +21,7 @@ export default function CookieBanner() {
   // Affiche la bannière si aucun choix valide n'est enregistré
   useEffect(() => {
     const t = setTimeout(() => {
-      if (!readConsent()) setBannerVisible(true);
+      if (NEEDS_CONSENT && !readConsent()) setBannerVisible(true);
     }, 400);
     return () => clearTimeout(t);
   }, []);
@@ -41,7 +41,7 @@ export default function CookieBanner() {
   const closeModal = useCallback(() => {
     setModalOpen(false);
     // Sans choix enregistré, on revient à la bannière
-    if (!readConsent()) setBannerVisible(true);
+    if (NEEDS_CONSENT && !readConsent()) setBannerVisible(true);
   }, []);
 
   useEffect(() => {
@@ -157,7 +157,10 @@ export default function CookieBanner() {
                 />
               ))}
               <p className="px-6 py-4 text-[11px] text-[rgba(160,140,220,0.6)] leading-relaxed">
-                Votre choix est conservé 6 mois. Détails complets dans notre{" "}
+                {NEEDS_CONSENT
+                  ? "Votre choix est conservé 6 mois."
+                  : "Ce site n'utilise que des cookies indispensables : aucun choix à faire."}{" "}
+                Détails complets dans notre{" "}
                 <Link href="/cookies" onClick={() => setModalOpen(false)} className="underline hover:text-white">
                   politique cookies
                 </Link>{" "}
@@ -170,7 +173,7 @@ export default function CookieBanner() {
             </div>
 
             {/* Footer */}
-            <div className="px-6 py-4 border-t border-[rgba(80,60,200,0.15)] flex flex-wrap items-center justify-between gap-3 shrink-0">
+            {NEEDS_CONSENT && <div className="px-6 py-4 border-t border-[rgba(80,60,200,0.15)] flex flex-wrap items-center justify-between gap-3 shrink-0">
               <button
                 onClick={() => save(false)}
                 className="cursor-pointer px-3.5 py-[8px] text-[12px] text-white border border-[rgba(120,100,255,0.55)] rounded-[10px] hover:bg-[rgba(60,40,180,0.25)] transition-all duration-150 font-bold tracking-[0.04em]"
@@ -192,7 +195,7 @@ export default function CookieBanner() {
                   Enregistrer
                 </button>
               </div>
-            </div>
+            </div>}
           </div>
         </div>
       )}

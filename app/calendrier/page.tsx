@@ -4,7 +4,7 @@ import { getSession } from "@/lib/session";
 import { getPrestations, getReservedDates } from "@/lib/calendar-data";
 import Footer from "@/components/footer";
 import CalendarClient from "./calendar-client";
-import HeaderAvis from "@/components/header-avis";
+import Header from "@/components/header";
 
 export const metadata: Metadata = {
   title: "Calendrier",
@@ -25,7 +25,7 @@ export default async function CalendarPage() {
 
   return (
     <>
-      <HeaderAvis />
+      <Header />
       <CalendarClient initialReservedDates={reservedDates} prestations={prestations} />
       <Footer />
     </>

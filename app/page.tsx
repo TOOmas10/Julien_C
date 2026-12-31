@@ -40,7 +40,7 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={businessJsonLd} />
-      <Header />
+      <Header home />
       <Suspense fallback={null}>
         <AuthErrorBanner />
       </Suspense>

@@ -3,6 +3,7 @@ import { APIError } from "better-auth/api";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
 import { revalidatePath } from "next/cache";
+import { clientOf } from "./client-info";
 import { prisma } from "./prisma";
 import {
   formatResaDate,
@@ -80,12 +81,7 @@ export const auth = betterAuth({
 
         if (dbUser && resas.length > 0) {
           deletionReports.set(user.id, {
-            client: {
-              prenom: dbUser.prenom ?? dbUser.name.split(" ")[0] ?? "",
-              nom: dbUser.nom ?? dbUser.name.split(" ").slice(1).join(" "),
-              email: dbUser.email,
-              tel: dbUser.tel,
-            },
+            client: clientOf(dbUser),
             reservations: resas.map((r) => ({
               date: formatResaDate(r.demande.date),
               prestation: r.demande.prestation.type,
@@ -146,5 +142,3 @@ export const auth = betterAuth({
   // cookies de session (ex. rafraîchir le cache après modification du profil).
   plugins: [nextCookies()],
 });
-
-export type Session = typeof auth.$Infer.Session;

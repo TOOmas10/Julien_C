@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { deleteSoiree } from "@/lib/actions/soirees";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { deleteButtonClass } from "@/lib/form-classes";
 import AnimateOnScroll from "@/components/animate-on-scroll";
 import { authClient } from "@/lib/auth-client";
 
@@ -18,8 +19,6 @@ type Soiree = {
 
 export default function SoireeList({ soirees }: { soirees: Soiree[] }) {
   const router = useRouter();
-  // Session lue côté navigateur : la page reste statique pour tout le monde,
-  // les boutons admin apparaissent seulement pour l'admin.
   const { data: session } = authClient.useSession();
   const isAdmin = session?.user.roleId === 2;
 
@@ -84,7 +83,7 @@ export default function SoireeList({ soirees }: { soirees: Soiree[] }) {
                 <div className="flex justify-end mt-[10px] pt-[10px] border-t border-[rgba(255,255,255,0.06)]">
                   <Button
                     onClick={() => handleDelete(s.id)}
-                    className="px-[16px] py-[7px] bg-transparent border border-[rgba(200,40,70,0.35)] rounded-[7px] text-[rgba(255,100,120,0.75)] text-[12px] font-semibold tracking-[0.06em] uppercase cursor-pointer transition-all duration-150 hover:bg-[rgba(180,30,60,0.2)] hover:border-[rgba(220,50,80,0.6)] hover:text-[#ff6478] h-auto"
+                    className={deleteButtonClass}
                   >
                     Supprimer la soirée
                   </Button>

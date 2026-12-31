@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState } from "react";
 import { createReservation } from "@/lib/actions/reservations";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
@@ -57,6 +57,8 @@ const inputClass =
   "appearance-none w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(80,60,200,0.35)] rounded-[8px] text-[rgba(220,215,255,0.9)] text-[14px] py-[11px] px-[14px] outline-none transition-[border-color] duration-[150ms] placeholder:text-[rgba(140,120,200,0.45)] focus:border-[rgba(120,100,255,0.6)]";
 const selectClass =
   "calendar-select appearance-none w-full bg-[rgba(255,255,255,0.04)] border border-[rgba(80,60,200,0.35)] rounded-[8px] text-[rgba(220,215,255,0.9)] text-[14px] py-[11px] pl-[14px] pr-[36px] outline-none transition-[border-color] duration-[150ms] cursor-pointer focus:border-[rgba(120,100,255,0.6)] [&_option]:bg-[#1a1440] [&_option]:text-[rgba(220,215,255,0.9)]";
+const btnMonth =
+  "bg-[rgba(60,40,180,0.2)] border border-[rgba(80,60,200,0.4)] text-[#a0a0ff] w-[34px] h-[34px] rounded-[8px] cursor-pointer text-[13px] flex items-center justify-center transition-all duration-[150ms] ease hover:bg-[rgba(80,60,220,0.4)] hover:text-white hover:border-[rgba(120,100,255,0.7)]";
 const btnPrimary =
   "flex-1 py-[12px] bg-[#3b2fb5] border-none rounded-[8px] text-white text-[13px] font-bold tracking-[0.1em] uppercase cursor-pointer transition-[background] duration-[150ms] hover:bg-[#4c3dd4]";
 const btnSecondary =
@@ -78,15 +80,15 @@ export default function CalendarClient({
   const [formPrestation, setFormPrestation] = useState("");
   const [notification, setNotification] = useState<string | null>(null);
 
-  const fetchReservations = useCallback(async () => {
+  async function fetchReservations() {
     try {
       const res = await fetch("/api/calendar/dates");
       const data: string[] = await res.json();
       setReservedDates(data);
     } catch {
-      // silent fail
+      // Sans gravité : le calendrier garde les dates déjà affichées
     }
-  }, []);
+  }
 
   function prevMonth() {
     if (year <= STARTING_YEAR && month <= 1) return;
@@ -111,15 +113,18 @@ export default function CalendarClient({
     return new Date(year, month - 1, day) < todayMidnight;
   }
 
-  function isReserved(day: number) {
-    const d = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    return reservedDates.includes(d);
+  /** Date du mois affiché, au format AAAA-MM-JJ. */
+  function isoDate(day: number): string {
+    return `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+  }
+
+  function isReserved(day: number): boolean {
+    return reservedDates.includes(isoDate(day));
   }
 
   function handleCellClick(day: number | null) {
     if (!day || isPast(day) || isReserved(day)) return;
-    const d = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
-    setDialog({ open: true, date: d });
+    setDialog({ open: true, date: isoDate(day) });
   }
 
   async function handleSubmit() {
@@ -129,22 +134,18 @@ export default function CalendarClient({
     formData.append("prestationId", formPrestation);
     const result = await createReservation(formData);
     if (result?.success) {
-      setDialog({ open: false, date: "" });
-      setFormInfo("");
-      setFormPrestation("");
+      closeDialog();
       await fetchReservations();
       setNotification("Réservation envoyée !");
       setTimeout(() => setNotification(null), 2500);
     }
   }
 
-  function handleCancel() {
+  function closeDialog() {
     setDialog({ open: false, date: "" });
     setFormInfo("");
     setFormPrestation("");
   }
-
-  const titleText = `${monthData.month.toUpperCase()} ${monthData.year}`;
 
   return (
     <main className="flex justify-center items-center w-screen min-h-screen bg-[linear-gradient(160deg,#0a0a14_0%,#0d0a2e_50%,#0a0a14_100%)] px-4">
@@ -153,16 +154,16 @@ export default function CalendarClient({
         <div className="flex justify-between items-center px-[16px] md:px-[24px] py-[14px] md:py-[18px] bg-[rgba(20,14,60,0.9)] border-b border-[rgba(80,60,200,0.25)]">
           <Button
             onClick={prevMonth}
-            className="bg-[rgba(60,40,180,0.2)] border border-[rgba(80,60,200,0.4)] text-[#a0a0ff] w-[34px] h-[34px] rounded-[8px] cursor-pointer text-[13px] flex items-center justify-center transition-all duration-[150ms] ease hover:bg-[rgba(80,60,220,0.4)] hover:text-white hover:border-[rgba(120,100,255,0.7)]"
+            className={btnMonth}
           >
             ◀
           </Button>
           <h1 className="m-0 text-white text-[13px] md:text-[15px] font-bold tracking-[0.2em] md:tracking-[0.25em] uppercase">
-            {titleText}
+            {`${monthData.month.toUpperCase()} ${monthData.year}`}
           </h1>
           <Button
             onClick={nextMonth}
-            className="bg-[rgba(60,40,180,0.2)] border border-[rgba(80,60,200,0.4)] text-[#a0a0ff] w-[34px] h-[34px] rounded-[8px] cursor-pointer text-[13px] flex items-center justify-center transition-all duration-[150ms] ease hover:bg-[rgba(80,60,220,0.4)] hover:text-white hover:border-[rgba(120,100,255,0.7)]"
+            className={btnMonth}
           >
             ▶
           </Button>
@@ -238,7 +239,7 @@ export default function CalendarClient({
             </select>
             <div className="flex gap-[10px] mt-[4px]">
               <Button onClick={handleSubmit} className={`${btnPrimary} h-auto`}>Valider</Button>
-              <Button onClick={handleCancel} className={`${btnSecondary} h-auto`}>Annuler</Button>
+              <Button onClick={closeDialog} className={`${btnSecondary} h-auto`}>Annuler</Button>
             </div>
           </div>
         </div>

@@ -1,5 +1,7 @@
 import { Resend } from "resend";
 import { after } from "next/server";
+import type { Client } from "./client-info";
+import { SITE } from "./site";
 
 function esc(str: string): string {
   return str
@@ -10,11 +12,6 @@ function esc(str: string): string {
     .replace(/'/g, "&#039;");
 }
 
-function getResend() {
-  return new Resend(process.env.RESEND_API_KEY);
-}
-
-const FROM = () => process.env.RESEND_FROM ?? "onboarding@resend.dev";
 const DJ_EMAIL = () => process.env.DJ_EMAIL ?? "";
 
 /**
@@ -41,19 +38,37 @@ export function formatResaDate(d: Date): string {
   });
 }
 
-type Client = { prenom: string; nom: string; email: string; tel?: string | null };
 type ResaSnapshot = { date: string; prestation: string; info?: string | null };
+type Row = { label: string; value: string };
 
-function clientRows(c: Client) {
+const EN_ATTENTE = `<span style="color:#fbbf24;font-weight:700;">En attente</span>`;
+
+function greeting(prenom: string): string {
+  return `<p>Bonjour <strong style="color:#fff;">${esc(prenom)}</strong>,</p>`;
+}
+
+function fullName(c: Client): string {
+  return `${esc(c.prenom)} ${esc(c.nom)}`;
+}
+
+function clientRows(c: Client): Row[] {
   return [
-    { label: "Client", value: `${esc(c.prenom)} ${esc(c.nom)}` },
+    { label: "Client", value: fullName(c) },
     { label: "Email", value: esc(c.email) },
     ...(c.tel ? [{ label: "Téléphone", value: esc(c.tel) }] : []),
   ];
 }
 
-function diffResa(before: ResaSnapshot, after: ResaSnapshot) {
-  const changes: { label: string; value: string }[] = [];
+function resaRows(r: ResaSnapshot): Row[] {
+  return [
+    { label: "Prestation", value: esc(r.prestation) },
+    { label: "Date", value: esc(r.date) },
+    ...(r.info ? [{ label: "Infos", value: esc(r.info) }] : []),
+  ];
+}
+
+function diffResa(before: ResaSnapshot, after: ResaSnapshot): Row[] {
+  const changes: Row[] = [];
   if (before.date !== after.date)
     changes.push({ label: "Date", value: `${esc(before.date)} → <strong style="color:#fff;">${esc(after.date)}</strong>` });
   if (before.prestation !== after.prestation)
@@ -84,7 +99,7 @@ function template(title: string, body: string): string {
         </tr>
         <tr>
           <td style="background:#13104a;padding:16px 32px;border-top:1px solid rgba(80,60,200,0.2);">
-            <p style="margin:0;color:rgba(140,120,200,0.5);font-size:11px;">Julien C — DJ · julien.dj2a@gmail.com</p>
+            <p style="margin:0;color:rgba(140,120,200,0.5);font-size:11px;">Julien C — DJ · ${SITE.email}</p>
           </td>
         </tr>
       </table>
@@ -94,101 +109,76 @@ function template(title: string, body: string): string {
 </html>`;
 }
 
-function row(label: string, value: string): string {
+function row({ label, value }: Row): string {
   return `<tr>
     <td style="padding:6px 0;color:rgba(140,120,255,0.75);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;white-space:nowrap;padding-right:16px;">${label}</td>
     <td style="padding:6px 0;color:#fff;font-size:14px;">${value}</td>
   </tr>`;
 }
 
-function recap(fields: { label: string; value: string }[]): string {
+function recap(fields: Row[]): string {
   return `<table cellpadding="0" cellspacing="0" style="background:rgba(255,255,255,0.03);border:1px solid rgba(80,60,200,0.25);border-radius:10px;padding:12px 18px;width:100%;margin:16px 0;">
-    ${fields.map((f) => row(f.label, f.value)).join("")}
+    ${fields.map(row).join("")}
   </table>`;
 }
 
-async function send(payload: Parameters<ReturnType<typeof getResend>["emails"]["send"]>[0]) {
+async function send(payload: { to: string; subject: string; html: string; replyTo?: string }) {
   // Par défaut, « Répondre » envoie la réponse à Julien (l'adresse
   // d'expédition peut être une adresse sans boîte de réception).
   const replyTo = payload.replyTo ?? (DJ_EMAIL() || undefined);
   try {
-    const result = await getResend().emails.send({ ...payload, ...(replyTo ? { replyTo } : {}) });
+    const result = await new Resend(process.env.RESEND_API_KEY).emails.send({
+      from: process.env.RESEND_FROM ?? "onboarding@resend.dev",
+      ...payload,
+      ...(replyTo ? { replyTo } : {}),
+    });
     if (result.error) console.error("[email] Resend error:", result.error);
   } catch (err) {
     console.error("[email] Failed to send email:", err);
   }
 }
 
+/** Email à Julien au sujet d'un client : « Répondre » écrit directement au client. */
+async function sendToDJ(client: Client, subject: string, html: string) {
+  const to = DJ_EMAIL();
+  if (!to) return;
+  await send({ to, subject, replyTo: client.email, html });
+}
+
 // 1. Nouvelle réservation → utilisateur
 export async function sendResaConfirmationUser({
   to,
   prenom,
-  date,
-  prestation,
-  info,
+  resa,
 }: {
   to: string;
   prenom: string;
-  date: string;
-  prestation: string;
-  info?: string | null;
+  resa: ResaSnapshot;
 }) {
   await send({
-    from: FROM(),
     to,
     subject: "Demande de réservation reçue — Julien C DJ",
     html: template(
       "Demande reçue",
-      `<p>Bonjour <strong style="color:#fff;">${esc(prenom)}</strong>,</p>
+      `${greeting(prenom)}
       <p>Votre demande de réservation a bien été envoyée. Julien reviendra vers vous rapidement pour confirmer.</p>
-      ${recap([
-        { label: "Prestation", value: esc(prestation) },
-        { label: "Date", value: esc(date) },
-        ...(info ? [{ label: "Infos", value: esc(info) }] : []),
-      ])}
+      ${recap(resaRows(resa))}
       <p style="color:rgba(140,120,200,0.6);font-size:12px;margin-top:24px;">Vous pouvez suivre l'état de votre réservation dans votre espace client.</p>`
     ),
   });
 }
 
 // 2. Nouvelle réservation → DJ
-export async function sendResaNotificationDJ({
-  prenom,
-  nom,
-  email,
-  tel,
-  date,
-  prestation,
-  info,
-}: {
-  prenom: string;
-  nom: string;
-  email: string;
-  tel?: string | null;
-  date: string;
-  prestation: string;
-  info?: string | null;
-}) {
-  const djEmail = DJ_EMAIL();
-  if (!djEmail) return;
-  await send({
-    from: FROM(),
-    to: djEmail,
-    subject: `Nouvelle réservation — ${esc(prenom)} ${esc(nom)}`,
-    replyTo: email,
-    html: template(
+export async function sendResaNotificationDJ({ client, resa }: { client: Client; resa: ResaSnapshot }) {
+  await sendToDJ(
+    client,
+    `Nouvelle réservation — ${fullName(client)}`,
+    template(
       "Nouvelle réservation",
       `<p>Une nouvelle demande a été reçue.</p>
-      ${recap([
-        { label: "Client", value: `${esc(prenom)} ${esc(nom)}` },
-        { label: "Email", value: esc(email) },
-        ...(tel ? [{ label: "Téléphone", value: esc(tel) }] : []),
-        { label: "Prestation", value: esc(prestation) },
-        { label: "Date", value: esc(date) },
-        ...(info ? [{ label: "Infos", value: esc(info) }] : []),
-      ])}`
-    ),
-  });
+      ${recap([...clientRows(client), ...resaRows(resa)])}`
+    )
+  );
 }
 
 // 3. Changement d'état → utilisateur
@@ -196,35 +186,32 @@ export async function sendResaStatusUser({
   to,
   prenom,
   statut,
-  date,
-  prestation,
+  resa,
 }: {
   to: string;
   prenom: string;
   statut: string;
-  date: string;
-  prestation: string;
+  resa: ResaSnapshot;
 }) {
-  const isValidee = statut === "Validée";
-  const isAttente = statut === "En attente";
-  const color = isValidee ? "#4ade80" : isAttente ? "#fbbf24" : "#ff6478";
-  const message = isValidee
-    ? `Votre réservation a été <strong style="color:#4ade80;">confirmée</strong>. À très bientôt !`
-    : isAttente
-      ? `Votre réservation est de nouveau <strong style="color:#fbbf24;">en attente</strong> de confirmation. Julien reviendra vers vous rapidement.`
-      : `Votre réservation a été <strong style="color:#ff6478;">refusée</strong>. N'hésitez pas à contacter Julien pour plus d'informations.`;
+  let color = "#ff6478";
+  let message = `Votre réservation a été <strong style="color:#ff6478;">refusée</strong>. N'hésitez pas à contacter Julien pour plus d'informations.`;
+  if (statut === "Validée") {
+    color = "#4ade80";
+    message = `Votre réservation a été <strong style="color:#4ade80;">confirmée</strong>. À très bientôt !`;
+  } else if (statut === "En attente") {
+    color = "#fbbf24";
+    message = `Votre réservation est de nouveau <strong style="color:#fbbf24;">en attente</strong> de confirmation. Julien reviendra vers vous rapidement.`;
+  }
 
   await send({
-    from: FROM(),
     to,
     subject: `Réservation ${esc(statut.toLowerCase())} — Julien C DJ`,
     html: template(
       `Réservation ${esc(statut)}`,
-      `<p>Bonjour <strong style="color:#fff;">${esc(prenom)}</strong>,</p>
+      `${greeting(prenom)}
       <p>${message}</p>
       ${recap([
-        { label: "Prestation", value: esc(prestation) },
-        { label: "Date", value: esc(date) },
+        ...resaRows(resa),
         { label: "Statut", value: `<span style="color:${color};font-weight:700;">${esc(statut)}</span>` },
       ])}`
     ),
@@ -234,12 +221,11 @@ export async function sendResaStatusUser({
 // 4. Inscription → utilisateur
 export async function sendWelcome({ to, prenom }: { to: string; prenom: string }) {
   await send({
-    from: FROM(),
     to,
     subject: "Bienvenue chez Julien C DJ !",
     html: template(
       "Bienvenue !",
-      `<p>Bonjour <strong style="color:#fff;">${esc(prenom)}</strong>,</p>
+      `${greeting(prenom)}
       <p>Votre compte a bien été créé. Vous pouvez dès maintenant accéder au calendrier pour réserver une date.</p>
       <p style="margin-top:24px;">
         <a href="${process.env.NEXT_PUBLIC_APP_URL}/calendrier" style="display:inline-block;background:#3b2fb5;color:#fff;text-decoration:none;padding:12px 28px;border-radius:8px;font-size:13px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;">
@@ -259,23 +245,22 @@ export async function sendResaUpdatedUser({
 }: {
   to: string;
   prenom: string;
-  before: { date: string; prestation: string; info?: string | null };
-  after: { date: string; prestation: string; info?: string | null };
+  before: ResaSnapshot;
+  after: ResaSnapshot;
 }) {
   const changes = diffResa(before, after);
   if (changes.length === 0) return;
 
   await send({
-    from: FROM(),
     to,
     subject: "Votre réservation a été modifiée — Julien C DJ",
     html: template(
       "Réservation modifiée",
-      `<p>Bonjour <strong style="color:#fff;">${esc(prenom)}</strong>,</p>
+      `${greeting(prenom)}
       <p>Voici le récapitulatif des modifications apportées à votre réservation :</p>
       ${recap([
         ...changes,
-        { label: "Statut", value: `<span style="color:#fbbf24;font-weight:700;">En attente</span>` },
+        { label: "Statut", value: EN_ATTENTE },
       ])}
       <p>Votre réservation est repassée <strong style="color:#fbbf24;">en attente</strong> : Julien doit confirmer ces nouvelles informations. Vous recevrez un email dès sa réponse.</p>`
     ),
@@ -295,17 +280,13 @@ export async function sendResaUpdatedDJ({
   /** Statut avant la modification (la réservation repasse ensuite « En attente »). */
   previousStatut: string;
 }) {
-  const djEmail = DJ_EMAIL();
-  if (!djEmail) return;
   const changes = diffResa(before, after);
   if (changes.length === 0) return;
 
-  await send({
-    from: FROM(),
-    to: djEmail,
-    subject: `Réservation modifiée — ${esc(client.prenom)} ${esc(client.nom)}`,
-    replyTo: client.email,
-    html: template(
+  await sendToDJ(
+    client,
+    `Réservation modifiée — ${fullName(client)}`,
+    template(
       "Réservation modifiée",
       `<p>Un client a modifié sa demande de réservation. Elle est repassée <strong style="color:#fbbf24;">en attente</strong> : pensez à la valider ou la refuser depuis l'interface admin.</p>
       ${recap([
@@ -314,14 +295,14 @@ export async function sendResaUpdatedDJ({
           label: "Statut",
           value:
             previousStatut === "En attente"
-              ? `<span style="color:#fbbf24;font-weight:700;">En attente</span>`
-              : `${esc(previousStatut)} → <span style="color:#fbbf24;font-weight:700;">En attente</span>`,
+              ? EN_ATTENTE
+              : `${esc(previousStatut)} → ${EN_ATTENTE}`,
         },
       ])}
       <p style="margin:8px 0 0;">Modifications :</p>
       ${recap(changes)}`
-    ),
-  });
+    )
+  );
 }
 
 // 7. Annulation de réservation par le client → DJ
@@ -332,25 +313,15 @@ export async function sendResaCancelledDJ({
   client: Client;
   resa: ResaSnapshot;
 }) {
-  const djEmail = DJ_EMAIL();
-  if (!djEmail) return;
-
-  await send({
-    from: FROM(),
-    to: djEmail,
-    subject: `Réservation annulée — ${esc(client.prenom)} ${esc(client.nom)}`,
-    replyTo: client.email,
-    html: template(
+  await sendToDJ(
+    client,
+    `Réservation annulée — ${fullName(client)}`,
+    template(
       "Réservation annulée",
       `<p>Un client a <strong style="color:#ff6478;">annulé</strong> sa demande de réservation. La date est de nouveau disponible dans le calendrier.</p>
-      ${recap([
-        ...clientRows(client),
-        { label: "Prestation", value: esc(resa.prestation) },
-        { label: "Date", value: esc(resa.date) },
-        ...(resa.info ? [{ label: "Infos", value: esc(resa.info) }] : []),
-      ])}`
-    ),
-  });
+      ${recap([...clientRows(client), ...resaRows(resa)])}`
+    )
+  );
 }
 
 // 8. Suppression d'une réservation par l'admin → utilisateur
@@ -364,17 +335,13 @@ export async function sendResaDeletedUser({
   resa: ResaSnapshot;
 }) {
   await send({
-    from: FROM(),
     to,
     subject: "Réservation annulée — Julien C DJ",
     html: template(
       "Réservation annulée",
-      `<p>Bonjour <strong style="color:#fff;">${esc(prenom)}</strong>,</p>
+      `${greeting(prenom)}
       <p>Votre réservation a été <strong style="color:#ff6478;">annulée</strong> par Julien. N'hésitez pas à le contacter pour plus d'informations ou pour choisir une autre date.</p>
-      ${recap([
-        { label: "Prestation", value: esc(resa.prestation) },
-        { label: "Date", value: esc(resa.date) },
-      ])}`
+      ${recap(resaRows(resa))}`
     ),
   });
 }
@@ -382,14 +349,13 @@ export async function sendResaDeletedUser({
 // 9. Suppression du compte → utilisateur
 export async function sendAccountDeleted({ to, prenom }: { to: string; prenom: string }) {
   await send({
-    from: FROM(),
     to,
     subject: "Votre compte a été supprimé — Julien C DJ",
     html: template(
       "Compte supprimé",
-      `<p>Bonjour <strong style="color:#fff;">${esc(prenom)}</strong>,</p>
+      `${greeting(prenom)}
       <p>Votre compte a bien été supprimé, ainsi que vos réservations et vos avis. Aucune donnée personnelle vous concernant n'est conservée sur le site.</p>
-      <p style="color:rgba(140,120,200,0.6);font-size:12px;margin-top:24px;">Si vous n'êtes pas à l'origine de cette suppression, répondez à cet email ou contactez Julien à julien.dj2a@gmail.com.</p>`
+      <p style="color:rgba(140,120,200,0.6);font-size:12px;margin-top:24px;">Si vous n'êtes pas à l'origine de cette suppression, répondez à cet email ou contactez Julien à ${SITE.email}.</p>`
     ),
   });
 }
@@ -402,16 +368,13 @@ export async function sendAccountDeletedDJ({
   client: Client;
   reservations: (ResaSnapshot & { statut: string })[];
 }) {
-  const djEmail = DJ_EMAIL();
-  if (!djEmail || reservations.length === 0) return;
+  if (reservations.length === 0) return;
 
   const plural = reservations.length > 1;
-  await send({
-    from: FROM(),
-    to: djEmail,
-    replyTo: client.email,
-    subject: `Compte supprimé — ${plural ? `${reservations.length} réservations annulées` : "1 réservation annulée"} (${esc(client.prenom)} ${esc(client.nom)})`,
-    html: template(
+  await sendToDJ(
+    client,
+    `Compte supprimé — ${plural ? `${reservations.length} réservations annulées` : "1 réservation annulée"} (${fullName(client)})`,
+    template(
       "Compte client supprimé",
       `<p>Un client a supprimé son compte. ${plural ? "Ses réservations ont été supprimées" : "Sa réservation a été supprimée"} et ${plural ? "les dates sont" : "la date est"} de nouveau ${plural ? "disponibles" : "disponible"} dans le calendrier.</p>
       ${recap(clientRows(client))}
@@ -425,6 +388,6 @@ export async function sendAccountDeletedDJ({
           ])
         )
         .join("")}`
-    ),
-  });
+    )
+  );
 }

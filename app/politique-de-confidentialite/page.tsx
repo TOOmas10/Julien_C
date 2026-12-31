@@ -53,10 +53,12 @@ export default function PolitiqueConfidentialitePage() {
           Lors de la connexion : adresse IP et type de navigateur, enregistrés avec votre session pour
           sécuriser votre compte ;
         </li>
-        <li>
-          Avec votre accord uniquement : statistiques de fréquentation (voir la{" "}
-          <Link href="/cookies">politique cookies</Link>).
-        </li>
+        {GA_ID && (
+          <li>
+            Avec votre accord uniquement : statistiques de fréquentation (voir la{" "}
+            <Link href="/cookies">politique cookies</Link>).
+          </li>
+        )}
       </ul>
 
       <h2>3. Finalités et bases légales</h2>
@@ -85,10 +87,12 @@ export default function PolitiqueConfidentialitePage() {
               <td>Sécuriser le site et les comptes (sessions, prévention des abus)</td>
               <td>Intérêt légitime (art. 6.1.f)</td>
             </tr>
-            <tr>
-              <td>Mesurer l&apos;audience du site</td>
-              <td>Votre consentement via la bannière cookies (art. 6.1.a et art. 82 loi Informatique et Libertés)</td>
-            </tr>
+            {GA_ID && (
+              <tr>
+                <td>Mesurer l&apos;audience du site</td>
+                <td>Votre consentement via la bannière cookies (art. 6.1.a et art. 82 loi Informatique et Libertés)</td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
@@ -101,8 +105,7 @@ export default function PolitiqueConfidentialitePage() {
         confidentialité :
       </p>
       <ul>
-        <li><strong>Vercel Inc.</strong> (États-Unis) : hébergement du site, stockage des photos, mesure d&apos;audience anonyme ;</li>
-        <li><strong>Prisma Data, Inc.</strong> (États-Unis) : base de données, hébergée sur des serveurs situés dans l&apos;Union européenne ;</li>
+        <li><strong>o2switch</strong> (France) : hébergement du site, de la base de données et des photos ;</li>
         <li><strong>Resend</strong> (Plus Five Five, Inc., États-Unis) : envoi des emails liés à votre compte et à vos réservations ;</li>
         {GA_ID && (
           <li><strong>Google Ireland Ltd.</strong> : mesure d&apos;audience Google Analytics, uniquement si vous l&apos;acceptez.</li>
@@ -111,7 +114,7 @@ export default function PolitiqueConfidentialitePage() {
 
       <h2>5. Transferts hors de l&apos;Union européenne</h2>
       <p>
-        Certains prestataires sont établis aux États-Unis. Ces transferts sont encadrés par le cadre
+        Le site, la base de données et les photos sont hébergés en France. {GA_ID ? "Resend et Google peuvent" : "Seul Resend, qui envoie les emails, peut"} traiter des données aux États-Unis. Ces transferts sont encadrés par le cadre
         de protection des données UE–États-Unis (Data Privacy Framework) et/ou par les clauses
         contractuelles types adoptées par la Commission européenne.
       </p>
@@ -122,7 +125,9 @@ export default function PolitiqueConfidentialitePage() {
         <li><strong>Demandes de réservation</strong> : durée de la relation, puis 3 ans ; les éléments nécessaires à la preuve d&apos;une prestation réalisée peuvent être archivés 5 ans (prescription civile) ;</li>
         <li><strong>Avis</strong> : jusqu&apos;à leur suppression par vous ou la suppression de votre compte ;</li>
         <li><strong>Sessions de connexion</strong> (adresse IP, navigateur) : 7 jours ;</li>
-        <li><strong>Choix cookies</strong> : 6 mois ; cookies de mesure d&apos;audience : 13 mois maximum.</li>
+        {GA_ID && (
+          <li><strong>Choix cookies</strong> : 6 mois ; cookies de mesure d&apos;audience : 13 mois maximum.</li>
+        )}
       </ul>
 
       <h2>7. Vos droits</h2>
@@ -132,7 +137,7 @@ export default function PolitiqueConfidentialitePage() {
         <li>droit de <strong>rectification</strong> : modifiable directement dans <Link href="/profil">Mon profil</Link> ;</li>
         <li>droit à l&apos;<strong>effacement</strong> : bouton « Supprimer mon compte » dans <Link href="/profil">Mon profil</Link> (compte, réservations et avis sont supprimés) ;</li>
         <li>droits d&apos;<strong>opposition</strong> et de <strong>limitation</strong> du traitement ;</li>
-        <li>droit de <strong>retirer votre consentement</strong> à tout moment (avis, cookies : <CookieSettingsButton className="underline cursor-pointer bg-transparent border-none p-0 text-[rgba(160,140,255,0.95)] hover:text-white">gérer les cookies</CookieSettingsButton>) ;</li>
+        <li>droit de <strong>retirer votre consentement</strong> à tout moment (avis{GA_ID && <>, cookies : <CookieSettingsButton className="underline cursor-pointer bg-transparent border-none p-0 text-[rgba(160,140,255,0.95)] hover:text-white">gérer les cookies</CookieSettingsButton></>}) ;</li>
         <li>droit de définir des directives sur le sort de vos données après votre décès.</li>
       </ul>
       <p>

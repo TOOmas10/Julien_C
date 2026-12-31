@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import LegalPage from "@/components/legal-page";
 import CookieSettingsButton from "@/components/cookie-settings-button";
-import { COOKIE_CATEGORIES } from "@/lib/cookies-catalog";
+import { COOKIE_CATEGORIES, NEEDS_CONSENT } from "@/lib/cookies-catalog";
 
 export const metadata: Metadata = {
   title: "Politique cookies",
@@ -15,16 +15,29 @@ export default function CookiesPage() {
     <LegalPage eyebrow="RGPD" title="Politique cookies">
       <p>
         Un cookie est un petit fichier déposé sur votre appareil lorsque vous visitez un site. Il
-        permet par exemple de rester connecté ou de mesurer la fréquentation. Conformément aux
-        recommandations de la CNIL, les cookies non indispensables ne sont déposés{" "}
-        <strong>qu&apos;après votre accord</strong>, et refuser est aussi simple qu&apos;accepter.
+        permet par exemple de rester connecté ou de mesurer la fréquentation.{" "}
+        {NEEDS_CONSENT ? (
+          <>
+            Conformément aux recommandations de la CNIL, les cookies non indispensables ne sont
+            déposés <strong>qu&apos;après votre accord</strong>, et refuser est aussi simple
+            qu&apos;accepter.
+          </>
+        ) : (
+          <>
+            Ce site n&apos;utilise <strong>que des cookies indispensables</strong> à son
+            fonctionnement : ni publicité, ni mesure d&apos;audience. Votre accord n&apos;est donc
+            pas requis.
+          </>
+        )}
       </p>
 
-      <p>
-        <CookieSettingsButton className="cursor-pointer px-[18px] py-[10px] bg-[#3b2fb5] hover:bg-[#4c3dd4] border-none rounded-[8px] text-white text-[12px] font-bold tracking-[0.08em] uppercase transition-colors">
-          Modifier mes préférences
-        </CookieSettingsButton>
-      </p>
+      {NEEDS_CONSENT && (
+        <p>
+          <CookieSettingsButton className="cursor-pointer px-[18px] py-[10px] bg-[#3b2fb5] hover:bg-[#4c3dd4] border-none rounded-[8px] text-white text-[12px] font-bold tracking-[0.08em] uppercase transition-colors">
+            Modifier mes préférences
+          </CookieSettingsButton>
+        </p>
+      )}
 
       {COOKIE_CATEGORIES.map((cat) => (
         <section key={cat.id}>
@@ -58,13 +71,17 @@ export default function CookiesPage() {
         </section>
       ))}
 
-      <h2>Durée de votre choix</h2>
-      <p>
-        Votre choix (acceptation ou refus) est conservé <strong>6 mois</strong>. Passé ce délai, la
-        bannière vous est de nouveau présentée. Vous pouvez modifier votre choix à tout moment via le
-        lien « Gérer les cookies » en bas de chaque page ; si vous retirez votre accord, les cookies
-        de mesure d&apos;audience déjà déposés sont supprimés.
-      </p>
+      {NEEDS_CONSENT && (
+        <>
+          <h2>Durée de votre choix</h2>
+          <p>
+            Votre choix (acceptation ou refus) est conservé <strong>6 mois</strong>. Passé ce délai, la
+            bannière vous est de nouveau présentée. Vous pouvez modifier votre choix à tout moment via le
+            lien « Gérer les cookies » en bas de chaque page ; si vous retirez votre accord, les cookies
+            de mesure d&apos;audience déjà déposés sont supprimés.
+          </p>
+        </>
+      )}
 
       <h2>Paramétrer votre navigateur</h2>
       <p>

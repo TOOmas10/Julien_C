@@ -4,7 +4,7 @@
  * à tenir à jour si un service est ajouté ou retiré.
  */
 
-export type CookieInfo = {
+type CookieInfo = {
   name: string;
   provider: string;
   purpose: string;
@@ -26,45 +26,44 @@ export const COOKIE_CATEGORIES: CookieCategory[] = [
     id: "necessary",
     title: "Cookies nécessaires",
     description:
-      "Indispensables au fonctionnement du site (connexion à votre compte, mémorisation de vos choix). Ils sont exemptés de consentement et ne servent à aucun suivi publicitaire.",
+      "Indispensables au fonctionnement du site, notamment à la connexion à votre compte. Ils sont exemptés de consentement et ne servent à aucun suivi publicitaire.",
     required: true,
     cookies: [
       {
         name: "better-auth.session_token",
         provider: "Ce site",
-        purpose: "Maintient votre connexion à votre espace membre.",
+        purpose: "Maintient votre connexion à votre espace membre (nom précédé de « __Secure- » en HTTPS).",
         duration: "7 jours",
       },
       {
         name: "better-auth.session_data",
         provider: "Ce site",
-        purpose: "Copie signée de votre session pour accélérer l'affichage des pages.",
+        purpose: "Copie signée de votre session pour accélérer l'affichage des pages (nom précédé de « __Secure- » en HTTPS).",
         duration: "5 minutes",
       },
-      {
-        name: "jc_consent",
-        provider: "Ce site",
-        purpose: "Mémorise vos choix concernant les cookies.",
-        duration: "6 mois",
-      },
-    ],
-  },
-  {
-    id: "analytics",
-    title: "Mesure d'audience",
-    description:
-      "Nous aident à savoir combien de personnes visitent le site, quelles pages les intéressent et comment elles nous ont trouvés (recherche Google, Instagram…). Désactivés tant que vous ne les acceptez pas.",
-    required: false,
-    cookies: [
-      {
-        name: "Vercel Web Analytics",
-        provider: "Vercel Inc. (États-Unis)",
-        purpose:
-          "Statistiques de fréquentation anonymes (pages vues, pays, type d'appareil, site d'origine). Ne dépose aucun cookie.",
-        duration: "Aucun cookie — données agrégées",
-      },
+      // Inutile sans mesure d'audience : aucun choix n'est alors demandé.
       ...(GA_ID
         ? [
+            {
+              name: "jc_consent",
+              provider: "Ce site",
+              purpose: "Mémorise vos choix concernant les cookies.",
+              duration: "6 mois",
+            },
+          ]
+        : []),
+    ],
+  },
+  // Sans outil de mesure configuré, la catégorie (et la bannière) disparaît.
+  ...(GA_ID
+    ? [
+        {
+          id: "analytics",
+          title: "Mesure d'audience",
+          description:
+            "Nous aident à savoir combien de personnes visitent le site, quelles pages les intéressent et comment elles nous ont trouvés (recherche Google, Instagram…). Désactivés tant que vous ne les acceptez pas.",
+          required: false,
+          cookies: [
             {
               name: "_ga",
               provider: "Google Analytics (Google Ireland Ltd.)",
@@ -77,8 +76,11 @@ export const COOKIE_CATEGORIES: CookieCategory[] = [
               purpose: "Conserve l'état de la visite en cours (pages consultées, durée).",
               duration: "13 mois",
             },
-          ]
-        : []),
-    ],
-  },
+          ],
+        },
+      ] satisfies CookieCategory[]
+    : []),
 ];
+
+/** Un accord n'est à demander que s'il existe des cookies non indispensables. */
+export const NEEDS_CONSENT = COOKIE_CATEGORIES.some((c) => !c.required);

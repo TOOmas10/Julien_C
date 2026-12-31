@@ -1,4 +1,4 @@
-import HeaderAvis from "./header-avis";
+import Header from "./header";
 import Footer from "./footer";
 import { LEGAL } from "@/lib/site";
 
@@ -14,7 +14,7 @@ export default function LegalPage({
 }) {
   return (
     <>
-      <HeaderAvis />
+      <Header />
       <main className="min-h-screen bg-[linear-gradient(160deg,#0a0a14_0%,#0d0a2e_50%,#0a0a14_100%)] pt-[100px] px-[16px] md:px-[24px] pb-[60px]">
         <article className="legal max-w-[820px] mx-auto bg-[rgba(10,8,40,0.6)] border border-[rgba(80,60,200,0.25)] rounded-[16px] px-[20px] md:px-[40px] py-[28px] md:py-[36px]">
           <div className="text-[11px] font-bold tracking-[0.25em] uppercase text-[rgba(120,100,255,0.7)] mb-[8px]">

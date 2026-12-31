@@ -14,7 +14,6 @@ type AdminResa = {
   date: string;
   prestationType: string;
   infoComplementaires: string | null;
-  statut: string;
   etatId: number;
 };
 
